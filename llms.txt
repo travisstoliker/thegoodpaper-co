@@ -68,4 +68,4 @@ Do not use an em dash (U+2014) or an en dash (U+2013) in the paper. Use commas, 
 
 ## Newsletter
 
-The free weekly issue is delivered by email through Buttondown, username stoliker. The signup form posts to https://buttondown.com/api/emails/embed-subscribe/stoliker with method post, an email field named email, and a hidden embed field set to 1.
+The free weekly issue is delivered by email. The signup form posts to https://thegoodpaper.co/api/subscribe with method post and an email field named email. A new subscriber receives Issue No. 1 immediately and stays on thegoodpaper.co. Unsubscribe links stay on thegoodpaper.co. Opening an unsubscribe link asks the reader to confirm. It does not remove the address until they confirm. Do not send readers to another site to subscribe.

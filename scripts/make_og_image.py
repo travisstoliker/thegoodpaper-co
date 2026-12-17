@@ -105,8 +105,16 @@ def main():
     draw.rectangle([68, 500, W - 69, 501], fill=INK)
     draw.rectangle([68, 506, W - 69, 511], fill=INK)
 
-    line = "What is the best thing that happened last week."
-    draw.text(((W - motto.getlength(line)) / 2, 532), line, font=motto, fill=INK)
+    first = "Traditional news asks what went worst."
+    second = "This paper asks what went best."
+    combined = first + " " + second
+    # Keep each sentence intact. One centered line when it fits,
+    # otherwise a break between the two sentences.
+    if motto.getlength(combined) <= W - 160:
+        draw.text(((W - motto.getlength(combined)) / 2, 532), combined, font=motto, fill=INK)
+    else:
+        draw.text(((W - motto.getlength(first)) / 2, 522), first, font=motto, fill=INK)
+        draw.text(((W - motto.getlength(second)) / 2, 552), second, font=motto, fill=INK)
 
     image.save(OUT, "PNG", optimize=True)
     print(f"wrote {OUT} {image.size[0]}x{image.size[1]}")

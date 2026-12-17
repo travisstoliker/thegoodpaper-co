@@ -77,7 +77,7 @@
       <p class="kicker center">The mail edition</p>
       <h2 id="mail-headline">Get the weekly issue</h2>
       <p class="deck">One email each week, with the paper. It is free.</p>
-      <form id="signup-form" action="https://buttondown.com/api/emails/embed-subscribe/stoliker" method="post">
+      <form id="signup-form" action="/api/subscribe" method="post">
         <div class="mail-form">
           <label class="field" for="signup-email">
             Email address
@@ -85,9 +85,14 @@
           </label>
           <button type="submit">Subscribe free</button>
         </div>
-        <input type="hidden" value="1" name="embed" />
         <p class="signup-note" id="signup-note">A free weekly issue, delivered by email.</p>
+        <p class="signup-status" id="signup-status" role="status" aria-live="polite" hidden></p>
+        <div class="signup-trap" aria-hidden="true">
+          <label for="signup-website">Website</label>
+          <input id="signup-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
+        </div>
       </form>
+      <script src="/js/subscribe.js" defer></script>
     </section>
 
     <p class="colophon">

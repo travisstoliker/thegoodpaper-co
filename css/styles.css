@@ -150,6 +150,16 @@ a:hover {
   font-size: 1.05rem;
   line-height: 1.45;
   text-align: center;
+  text-wrap: balance;
+}
+
+/* Each sentence is its own inline block so a narrow column breaks
+   between the two sentences. A word from the second sentence cannot
+   sit alone at the end of the first line. */
+.motto-sentence {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 .folio {
@@ -454,6 +464,60 @@ a:hover {
   margin: 0.75rem auto 0;
   text-align: center;
   font-size: 0.95rem;
+}
+
+.signup-status {
+  max-width: 36rem;
+  margin: 0.8rem auto 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--ink);
+  text-align: center;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.signup-status.is-error {
+  color: var(--flag);
+}
+
+.mail button:disabled,
+.mail button:disabled:hover {
+  background: var(--ink);
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.signup-trap {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.confirm-form {
+  margin: 0.9rem auto 0;
+  text-align: center;
+}
+
+.confirm-form button {
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 0.7rem 0.95rem;
+  cursor: pointer;
+}
+
+.confirm-form button:hover {
+  background: #3a2c22;
 }
 
 .colophon {

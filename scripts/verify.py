@@ -45,6 +45,12 @@ REQUIRED_FILES = [
     "og-image.png",
     "favicon.svg",
     "css/styles.css",
+    "js/subscribe.js",
+    "schema.sql",
+    "functions/api/subscribe.js",
+    "functions/api/unsubscribe.js",
+    "functions/_lib/latest-issue.js",
+    "functions/_lib/subscribers.js",
     "404.html",
     "README.md",
     "_headers",
@@ -168,18 +174,210 @@ def check_form(errors):
     for path in FORM_PAGES:
         text = path.read_text(encoding="utf-8")
         needed = [
-            'action="https://buttondown.com/api/emails/embed-subscribe/stoliker"',
+            'action="/api/subscribe"',
             'method="post"',
             'type="email"',
             'name="email"',
             "required",
-            '<input type="hidden" value="1" name="embed" />',
             "Subscribe free",
             "A free weekly issue, delivered by email.",
+            'src="/js/subscribe.js"',
+            'id="signup-status"',
+            'name="website"',
+            'aria-hidden="true"',
+            'tabindex="-1"',
+            'autocomplete="off"',
+            'class="signup-trap"',
         ]
         for bit in needed:
             if bit not in text:
                 fail(errors, f"{rel(path)}: signup form missing {bit}")
+        lowered = text.lower()
+        if ("button" + "down") in lowered or ("embed-" + "subscribe") in lowered:
+            fail(errors, f"{rel(path)}: signup page names the mail vendor or the old embed URL")
+
+
+def squash(text):
+    return " ".join(text.split())
+
+
+def check_subscribe(errors):
+    path = ROOT / "functions" / "api" / "subscribe.js"
+    if not path.is_file():
+        fail(errors, "missing functions/api/subscribe.js")
+        return
+    text = path.read_text(encoding="utf-8")
+    needed = [
+        "export async function onRequestPost",
+        "context.env.DB",
+        "context.env.RESEND_API_KEY",
+        "context.env.FROM_EMAIL",
+        "The Good Paper <hello@thegoodpaper.co>",
+        "https://api.resend.com/emails",
+        "Authorization: `Bearer ${apiKey}`",
+        "crypto.randomUUID()",
+        "alreadySubscribed",
+        "You are already on the list for The Good Paper.",
+        "You are in. Issue No. 1 is on its way to your inbox now.",
+        "List-Unsubscribe",
+        "List-Unsubscribe-Post",
+        "unsubscribeUrlFor",
+        "subscribed",
+        "303",
+        "ensureSubscribers",
+        "ensureSignupRateLimits",
+        "CF-Connecting-IP",
+        "signup_rate_limits",
+        "website",
+        "429",
+        "Too many tries from this connection. Please try again in a little while.",
+    ]
+    for bit in needed:
+        if bit not in text:
+            fail(errors, f"functions/api/subscribe.js: missing {bit}")
+    script = ROOT / "js" / "subscribe.js"
+    if not script.is_file():
+        fail(errors, "missing js/subscribe.js")
+        return
+    client = script.read_text(encoding="utf-8")
+    for bit in (
+        'fetch("/api/subscribe"',
+        '"Content-Type": "application/json"',
+        '"Accept": "application/json"',
+        "JSON.stringify({ email: email, website: website })",
+        "input[name='website']",
+        "subscribed",
+        "You are in. Issue No. 1 is on its way to your inbox now.",
+        "You are already on the list for The Good Paper.",
+    ):
+        if bit not in client:
+            fail(errors, f"js/subscribe.js: missing {bit}")
+    schema = (ROOT / "schema.sql").read_text(encoding="utf-8")
+    shared = (ROOT / "functions" / "_lib" / "subscribers.js").read_text(encoding="utf-8")
+    create = (
+        "CREATE TABLE IF NOT EXISTS subscribers ("
+        " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        " email TEXT NOT NULL UNIQUE COLLATE NOCASE,"
+        " status TEXT NOT NULL DEFAULT 'active',"
+        " unsubscribe_token TEXT NOT NULL UNIQUE,"
+        " created_at TEXT NOT NULL DEFAULT (datetime('now')),"
+        " unsubscribed_at TEXT"
+    )
+    rate = (
+        "CREATE TABLE IF NOT EXISTS signup_rate_limits ("
+        " ip TEXT NOT NULL,"
+        " window_start INTEGER NOT NULL,"
+        " count INTEGER NOT NULL,"
+        " PRIMARY KEY (ip, window_start)"
+    )
+    if create not in squash(schema):
+        fail(errors, "schema.sql: subscribers table does not match the expected columns")
+    if create not in squash(shared):
+        fail(errors, "functions/_lib/subscribers.js: subscribers table does not match schema.sql")
+    if rate not in squash(schema):
+        fail(errors, "schema.sql: missing signup_rate_limits")
+    if rate not in squash(shared):
+        fail(errors, "functions/_lib/subscribers.js: missing signup_rate_limits")
+    letter = (ROOT / "functions" / "_lib" / "latest-issue.js").read_text(encoding="utf-8")
+    for bit in (
+        "export function latestIssue",
+        "unsubscribeUrl",
+        "The Good Paper, Issue No. 1: December 16, 2026",
+        "https://thegoodpaper.co/issues/2026-12-16/",
+        "https://thegoodpaper.co/api/unsubscribe?token=",
+        "https://neuralink.com/updates/robotic-arm-embodiment/",
+        "https://www.tesla.com/robotaxi/safety",
+    ):
+        if bit not in letter:
+            fail(errors, f"functions/_lib/latest-issue.js: missing {bit}")
+    for headline in HEADLINES:
+        if headline not in letter:
+            fail(errors, f"functions/_lib/latest-issue.js: missing headline: {headline[:60]}")
+    image_script = (ROOT / "scripts" / "make_og_image.py").read_text(encoding="utf-8")
+    if "Traditional news asks what went worst." not in image_script:
+        fail(errors, "scripts/make_og_image.py: missing the new motto")
+    if "This paper asks what went best." not in image_script:
+        fail(errors, "scripts/make_og_image.py: missing the second motto sentence")
+    unsub = (ROOT / "functions" / "api" / "unsubscribe.js").read_text(encoding="utf-8")
+    for bit in (
+        "export async function onRequestGet",
+        "export async function onRequestPost",
+        "status = 'unsubscribed'",
+        "unsubscribed_at = datetime('now')",
+        "Unsubscribe from The Good Paper?",
+        "Confirm unsubscribe",
+        'method="post" action="/api/unsubscribe"',
+        'name="token"',
+        "You have been unsubscribed",
+        "List-Unsubscribe=One-Click",
+        "https://thegoodpaper.co/",
+        'data-cf-beacon=',
+    ):
+        if bit not in unsub:
+            fail(errors, f"functions/api/unsubscribe.js: missing {bit}")
+    get_fn = unsub.split("export async function onRequestGet", 1)[-1].split("export async function onRequestPost", 1)[0]
+    if "markUnsubscribed" in get_fn or "UPDATE" in get_fn:
+        fail(errors, "functions/api/unsubscribe.js: GET must not unsubscribe")
+    vendor = "button" + "down"
+    old_embed = "embed-" + "subscribe"
+    quiet_files = [
+        ROOT / "js" / "subscribe.js",
+        ROOT / "functions" / "_lib" / "latest-issue.js",
+        ROOT / "functions" / "api" / "unsubscribe.js",
+    ]
+    quiet_files.extend(path for path in ROOT.rglob("*.html"))
+    for quiet in quiet_files:
+        if not quiet.is_file():
+            continue
+        lowered = quiet.read_text(encoding="utf-8").lower()
+        if vendor in lowered or "api.resend.com" in lowered or "resend_api_key" in lowered:
+            fail(errors, f"{rel(quiet)}: names the mail vendor")
+    for candidate in ROOT.rglob("*"):
+        if any(part in SKIP_DIRS for part in candidate.parts):
+            continue
+        if not candidate.is_file():
+            continue
+        data = candidate.read_bytes().lower()
+        if vendor.encode("utf-8") in data:
+            fail(errors, f"{rel(candidate)}: names the old mail vendor")
+        if old_embed.encode("utf-8") in data:
+            fail(errors, f"{rel(candidate)}: still has the old embed subscribe URL")
+
+
+def check_motto(errors):
+    old = (
+        "Traditional news answers what is the worst thing "
+        + "that happened in the world today."
+    )
+    first = "Traditional news asks what went worst."
+    second = "This paper asks what went best."
+    motto_pages = [
+        ROOT / "index.html",
+        ROOT / "issues" / "2026-12-16" / "index.html",
+        ROOT / "404.html",
+        ROOT / "README.md",
+    ]
+    for path in ROOT.rglob("*"):
+        if any(part in SKIP_DIRS for part in path.parts):
+            continue
+        if not path.is_file():
+            continue
+        if old.encode("utf-8") in path.read_bytes():
+            fail(errors, f"{rel(path)}: still has the old motto")
+    for path in motto_pages:
+        text = path.read_text(encoding="utf-8")
+        if first not in text or second not in text:
+            fail(errors, f"{rel(path)}: missing the new motto")
+    for path in (
+        ROOT / "index.html",
+        ROOT / "issues" / "2026-12-16" / "index.html",
+        ROOT / "404.html",
+    ):
+        if 'class="motto-sentence"' not in path.read_text(encoding="utf-8"):
+            fail(errors, f"{rel(path)}: motto sentences are not wrapped for clean line breaks")
+    css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+    if ".motto-sentence" not in css or "inline-block" not in css:
+        fail(errors, "css/styles.css: motto sentences are not inline blocks")
 
 
 def check_stories(errors):
@@ -351,6 +549,7 @@ def check_links(errors):
             "/og-image.png",
             "/css/styles.css",
             "/favicon.svg",
+            "/js/subscribe.js",
         ):
             if request in seen:
                 continue
@@ -370,6 +569,8 @@ def main():
     dash_hits = check_dashes(errors)
     check_html(errors)
     check_form(errors)
+    check_subscribe(errors)
+    check_motto(errors)
     check_stories(errors)
     check_feed(errors)
     check_image(errors)
@@ -385,6 +586,7 @@ def main():
     print("feed.xml parses as RSS 2.0.")
     print("og-image.png is a 1200x630 PNG.")
     print("Internal links resolve from the repository root.")
+    print("Signup posts to /api/subscribe.")
     return 0
 
 
