@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Check The Good Paper before a commit.
+
+Fails if the working tree contains an em dash (U+2014) or an en dash (U+2013),
+if the feed is not valid XML, if og-image.png is not 1200 by 630, if required
+markup is missing, or if an internal link does not resolve from the repo root.
+"""
+
+import os
+import re
+import sys
+import threading
+from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import urlopen
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SKIP_DIRS = {".git", "__pycache__"}
+BANNED = {
+    "\u2014": "em dash U+2014",
+    "\u2013": "en dash U+2013",
+}
+VOID = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "source", "track", "wbr",
+}
+FORM_PAGES = [
+    ROOT / "index.html",
+    ROOT / "archive" / "index.html",
+    ROOT / "issues" / "2026-12-16" / "index.html",
+]
+STORY_PAGES = [
+    ROOT / "index.html",
+    ROOT / "issues" / "2026-12-16" / "index.html",
+]
+REQUIRED_FILES = [
+    "index.html",
+    "archive/index.html",
+    "issues/2026-12-16/index.html",
+    "feed.xml",
+    "llms.txt",
+    "og-image.png",
+    "favicon.svg",
+    "css/styles.css",
+    "404.html",
+    "README.md",
+    "_headers",
+]
+HEADLINES = [
+    "For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal",
+    "Driverless taxis spread to 8 U.S. cities, and Tesla logged 3.1 million miles with no injuries it caused",
+    "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
+    "Apple starts assembling Mac minis in Houston, a first for that Mac",
+    "A myeloma drug that kept cancer from worsening far longer can now be used earlier",
+    "One blood draw can now screen adults 50 and older for dozens of cancers, including many with no routine screening test",
+    "Kidney stones can now be broken up without cuts or anesthesia, while the patient stays awake",
+    "For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself",
+]
+META_BITS = [
+    'rel="canonical"',
+    'rel="alternate" type="application/rss+xml" title="The Good Paper" href="/feed.xml"',
+    'property="og:type"',
+    'property="og:title"',
+    'property="og:description"',
+    'property="og:url"',
+    'property="og:image"',
+    'property="og:site_name"',
+    'name="twitter:card" content="summary_large_image"',
+    'name="twitter:title"',
+    'name="twitter:description"',
+    'name="twitter:image"',
+    'href="/css/styles.css"',
+    'href="/favicon.svg"',
+    'data-cf-beacon=\'{"token": "d9203c93f426418db28813c26ec8bc3a"}\'',
+    "https://thegoodpaper.co/og-image.png",
+]
+HREF_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
+ID_RE = re.compile(r"""\sid\s*=\s*["']([^"']+)["']""", re.I)
+
+
+class Balancer(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.errors = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack:
+            self.errors.append(f"unexpected </{tag}>")
+            return
+        if self.stack[-1] != tag:
+            self.errors.append(
+                f"</{tag}> closed <{self.stack[-1]}> (open: {self.stack})"
+            )
+            return
+        self.stack.pop()
+
+    def close(self):
+        super().close()
+        if self.stack:
+            self.errors.append("unclosed tags: " + ", ".join(self.stack))
+
+
+def rel(path):
+    return str(path.relative_to(ROOT))
+
+
+def fail(errors, message):
+    errors.append(message)
+
+
+def check_dashes(errors):
+    hits = 0
+    for path in ROOT.rglob("*"):
+        if any(part in SKIP_DIRS for part in path.parts):
+            continue
+        if not path.is_file():
+            continue
+        data = path.read_bytes()
+        for char, name in BANNED.items():
+            if char.encode("utf-8") in data:
+                fail(errors, f"{rel(path)}: contains {name}")
+                hits += 1
+    return hits
+
+
+def check_required_files(errors):
+    for name in REQUIRED_FILES:
+        if not (ROOT / name).is_file():
+            fail(errors, f"missing {name}")
+
+
+def check_html(errors):
+    html_files = [
+        path for path in ROOT.rglob("*.html")
+        if not any(part in SKIP_DIRS for part in path.parts)
+    ]
+    if not html_files:
+        fail(errors, "no HTML files")
+        return
+    for path in html_files:
+        text = path.read_text(encoding="utf-8")
+        for bit in META_BITS:
+            if bit not in text:
+                fail(errors, f"{rel(path)}: missing {bit}")
+        parser = Balancer()
+        parser.feed(text)
+        parser.close()
+        for error in parser.errors:
+            fail(errors, f"{rel(path)}: {error}")
+        lowered = text.lower()
+        if path in STORY_PAGES:
+            for word in ("nonprofit", "charity", "donation"):
+                if word in lowered:
+                    fail(errors, f"{rel(path)}: story page contains {word}")
+
+
+def check_form(errors):
+    for path in FORM_PAGES:
+        text = path.read_text(encoding="utf-8")
+        needed = [
+            'action="https://buttondown.com/api/emails/embed-subscribe/stoliker"',
+            'method="post"',
+            'type="email"',
+            'name="email"',
+            "required",
+            '<input type="hidden" value="1" name="embed" />',
+            "Subscribe free",
+            "A free weekly issue, delivered by email.",
+        ]
+        for bit in needed:
+            if bit not in text:
+                fail(errors, f"{rel(path)}: signup form missing {bit}")
+
+
+def check_stories(errors):
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    issue = (ROOT / "issues" / "2026-12-16" / "index.html").read_text(encoding="utf-8")
+    archive = (ROOT / "archive" / "index.html").read_text(encoding="utf-8")
+    for page_name, text in (("index.html", home), ("issues/2026-12-16/index.html", issue)):
+        for headline in HEADLINES:
+            if headline not in text:
+                fail(errors, f"{page_name}: missing headline: {headline[:60]}")
+    if HEADLINES[0] not in archive:
+        fail(errors, "archive/index.html: missing the Issue No. 1 lead headline")
+    if 'href="/issues/2026-12-16/"' not in archive:
+        fail(errors, "archive/index.html: missing link to Issue No. 1")
+    home_story = home.split('<section class="lead"', 1)[-1].split('<section class="mail"', 1)[0]
+    issue_story = issue.split('<section class="lead"', 1)[-1].split('<section class="mail"', 1)[0]
+    if home_story != issue_story:
+        fail(errors, "front page and Issue No. 1 permalink stories differ")
+
+
+def check_feed(errors):
+    path = ROOT / "feed.xml"
+    try:
+        tree = ET.parse(path)
+    except ET.ParseError as exc:
+        fail(errors, f"feed.xml: {exc}")
+        return
+    root = tree.getroot()
+    if root.tag != "rss" or root.attrib.get("version") != "2.0":
+        fail(errors, "feed.xml: expected <rss version=\"2.0\">")
+    channel = root.find("channel")
+    if channel is None:
+        fail(errors, "feed.xml: missing channel")
+        return
+    for tag in ("title", "link", "description"):
+        node = channel.find(tag)
+        if node is None or not (node.text or "").strip():
+            fail(errors, f"feed.xml: channel missing {tag}")
+    if (channel.findtext("title") or "").strip() != "The Good Paper":
+        fail(errors, "feed.xml: channel title is not The Good Paper")
+    if (channel.findtext("link") or "").strip() != "https://thegoodpaper.co/":
+        fail(errors, "feed.xml: channel link is not https://thegoodpaper.co/")
+    item = channel.find("item")
+    if item is None:
+        fail(errors, "feed.xml: missing item")
+        return
+    for tag in ("title", "link", "guid", "pubDate", "description"):
+        node = item.find(tag)
+        if node is None or not (node.text or "").strip():
+            fail(errors, f"feed.xml: item missing {tag}")
+    permalink = "https://thegoodpaper.co/issues/2026-12-16/"
+    if (item.findtext("link") or "").strip() != permalink:
+        fail(errors, "feed.xml: item link is not the Issue No. 1 permalink")
+    if (item.findtext("guid") or "").strip() != permalink:
+        fail(errors, "feed.xml: guid is not the Issue No. 1 permalink")
+
+
+def check_image(errors):
+    path = ROOT / "og-image.png"
+    if not path.is_file():
+        fail(errors, "og-image.png is missing")
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        fail(errors, "Pillow is not installed, so og-image.png size was not checked")
+        return
+    with Image.open(path) as image:
+        if image.size != (1200, 630):
+            fail(errors, f"og-image.png is {image.size[0]}x{image.size[1]}, expected 1200x630")
+        if image.format != "PNG":
+            fail(errors, f"og-image.png format is {image.format}, expected PNG")
+
+
+def check_llms(errors):
+    text = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for bit in (
+        "https://thegoodpaper.co/",
+        "https://thegoodpaper.co/archive/",
+        "https://thegoodpaper.co/feed.xml",
+        "Issue No. 1",
+        "https://neuralink.com/updates/robotic-arm-embodiment/",
+        "https://www.tesla.com/robotaxi/safety",
+        "Never feature nonprofits, charities, or donations.",
+    ):
+        if bit not in text:
+            fail(errors, f"llms.txt: missing {bit}")
+
+
+def local_path(url):
+    if url.startswith(("http://", "https://", "mailto:", "data:")):
+        return None
+    if url.startswith("#"):
+        return "hash", url[1:]
+    path = url.split("#", 1)[0].split("?", 1)[0]
+    anchor = url.split("#", 1)[1] if "#" in url else ""
+    if path in ("", "/"):
+        file_path = ROOT / "index.html"
+        request = "/"
+    elif path.endswith("/"):
+        file_path = ROOT / path.strip("/") / "index.html"
+        request = path
+    else:
+        file_path = ROOT / path.lstrip("/")
+        request = path
+    return "file", file_path, request, anchor
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        return
+
+
+def check_links(errors):
+    html_files = sorted(
+        path for path in ROOT.rglob("*.html")
+        if not any(part in SKIP_DIRS for part in path.parts)
+    )
+    os.chdir(ROOT)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{port}"
+    seen = set()
+    try:
+        for path in html_files:
+            text = path.read_text(encoding="utf-8")
+            ids = set(ID_RE.findall(text))
+            for url in HREF_RE.findall(text):
+                parsed = local_path(url)
+                if parsed is None:
+                    continue
+                if parsed[0] == "hash":
+                    if parsed[1] and parsed[1] not in ids:
+                        fail(errors, f"{rel(path)}: missing id for {url}")
+                    continue
+                _, file_path, request, anchor = parsed
+                if anchor and anchor not in ids and request.rstrip("/") == "/" + rel(path).removesuffix("index.html").rstrip("/"):
+                    # Anchor on this same document.
+                    if anchor not in ids:
+                        fail(errors, f"{rel(path)}: missing id {anchor} for {url}")
+                if not file_path.is_file():
+                    fail(errors, f"{rel(path)}: {url} does not match a file")
+                    continue
+                if request in seen:
+                    continue
+                seen.add(request)
+                try:
+                    with urlopen(base + request, timeout=5) as response:
+                        status = response.status
+                        body = response.read(64)
+                except HTTPError as exc:
+                    fail(errors, f"{request}: HTTP {exc.code}")
+                    continue
+                except URLError as exc:
+                    fail(errors, f"{request}: {exc}")
+                    continue
+                if status != 200:
+                    fail(errors, f"{request}: HTTP {status}")
+                if not body:
+                    fail(errors, f"{request}: empty response")
+        for request in (
+            "/",
+            "/archive/",
+            "/issues/2026-12-16/",
+            "/feed.xml",
+            "/llms.txt",
+            "/og-image.png",
+            "/css/styles.css",
+            "/favicon.svg",
+        ):
+            if request in seen:
+                continue
+            try:
+                with urlopen(base + request, timeout=5) as response:
+                    if response.status != 200:
+                        fail(errors, f"{request}: HTTP {response.status}")
+            except HTTPError as exc:
+                fail(errors, f"{request}: HTTP {exc.code}")
+    finally:
+        server.shutdown()
+
+
+def main():
+    errors = []
+    check_required_files(errors)
+    dash_hits = check_dashes(errors)
+    check_html(errors)
+    check_form(errors)
+    check_stories(errors)
+    check_feed(errors)
+    check_image(errors)
+    check_llms(errors)
+    check_links(errors)
+    if errors:
+        print(f"{len(errors)} check(s) failed:")
+        for error in errors:
+            print(f"- {error}")
+        return 1
+    print("All checks passed.")
+    print(f"Dash scan: 0 em dashes and 0 en dashes (extra hits recorded: {dash_hits}).")
+    print("feed.xml parses as RSS 2.0.")
+    print("og-image.png is a 1200x630 PNG.")
+    print("Internal links resolve from the repository root.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
