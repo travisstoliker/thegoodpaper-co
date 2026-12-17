@@ -24,7 +24,7 @@ const STORIES = [
   },
   {
     kicker: "Driverless taxis",
-    headline: "Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million miles",
+    headline: "Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million estimated driverless miles",
     deck: "Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities: Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio, and Tampa. Tesla's Cybercab opened to public riders in Miami on December 10.",
     sources: [
       ["Tesla Safety", "https://www.tesla.com/robotaxi/safety"],
@@ -52,7 +52,7 @@ const STORIES = [
   },
   {
     kicker: "Cancer screening",
-    headline: "The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and dozens of other cancers",
+    headline: "The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and many other cancers",
     deck: "On December 15 the FDA approved Galleri, from GRAIL in Sunnyvale, California, the first approved blood test that screens for many types of cancer at once. It is for adults 50 and older, and it can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.",
     sources: [
       ["FDA", "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"],
@@ -60,7 +60,7 @@ const STORIES = [
   },
   {
     kicker: "Kidney stones",
-    headline: "Doctors began breaking up kidney stones from outside the body using ultrasound, with no surgery or anesthesia",
+    headline: "Doctors began breaking up kidney stones from outside the body with shock waves, with no incision and no sedation or general anesthesia",
     deck: "On December 16 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health. It breaks up kidney stones from outside the body, with no incision and no sedation or general anesthesia, while the patient stays fully awake. The company says kidney stones affect about 1 in 10 Americans.",
     sources: [
       ["SonoMotion", "https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html"],

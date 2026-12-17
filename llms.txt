@@ -28,7 +28,7 @@ Video: Neuralnauts: Billy controls a robotic arm with Neuralink. https://www.you
 
 Also this week:
 
-1. Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million miles. Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities, including Miami.
+1. Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million estimated driverless miles. Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities, including Miami.
    - https://www.tesla.com/robotaxi/safety
    - https://teslanorth.com/2026/12/16/tesla-robotaxi-counter-15-million-estimated-miles/
    - https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/
@@ -41,10 +41,10 @@ Also this week:
    - https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma
    - https://www.onclive.com/view/fda-approves-teclistamab-for-early-r-r-myeloma
 
-4. The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and dozens of other cancers. On December 15, 2026 the FDA approved Galleri, from GRAIL in Sunnyvale, California. It can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.
+4. The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and many other cancers. On December 15, 2026 the FDA approved Galleri, from GRAIL in Sunnyvale, California. It can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.
    - https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older
 
-5. Doctors began breaking up kidney stones from outside the body using ultrasound, with no surgery or anesthesia. On December 16, 2026 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health. It breaks up kidney stones from outside the body, with no incision and no sedation or general anesthesia, while the patient stays fully awake. The company says kidney stones affect about 1 in 10 Americans.
+5. Doctors began breaking up kidney stones from outside the body with shock waves, with no incision and no sedation or general anesthesia. On December 16, 2026 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health. It breaks up kidney stones from outside the body, with no incision and no sedation or general anesthesia, while the patient stays fully awake. The company says kidney stones affect about 1 in 10 Americans.
    - https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html
 
 6. The FDA approved the first monthly shot that calms the immune attack in severe Sjogren's disease. Until now, people with severe Sjogren's disease had no approved medicine targeting the disease itself, only ways to manage symptoms. Novartis's Khondaya, approved December 15 as a shot under the skin once every 4 weeks, lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across their joints, lungs, kidneys, and nervous system.

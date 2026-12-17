@@ -58,11 +58,11 @@ REQUIRED_FILES = [
 ]
 HEADLINES = [
     "For the first time in nine years, a paralyzed man fed himself at Thanksgiving using a robotic arm controlled by a computer chip implanted in his brain",
-    "Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million miles",
+    "Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million estimated driverless miles",
     "A daily weight-loss pill is now FDA approved to lower blood sugar in adults with type 2 diabetes",
     "An expanded immunotherapy kept cancer from worsening in nearly 70% of relapsed multiple myeloma patients",
-    "The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and dozens of other cancers",
-    "Doctors began breaking up kidney stones from outside the body using ultrasound, with no surgery or anesthesia",
+    "The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and many other cancers",
+    "Doctors began breaking up kidney stones from outside the body with shock waves, with no incision and no sedation or general anesthesia",
     "The FDA approved the first monthly shot that calms the immune attack in severe Sjogren's disease",
 ]
 META_BITS = [
