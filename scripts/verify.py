@@ -57,14 +57,14 @@ REQUIRED_FILES = [
     "_headers",
 ]
 HEADLINES = [
-    "For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal",
-    "Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles",
-    "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
-    "Apple starts assembling Mac minis in Houston, a first for that Mac",
-    "A myeloma drug that kept cancer from worsening far longer can now be used earlier",
-    "One blood draw can now screen adults 50 and older for dozens of cancers, including many with no routine screening test",
-    "Kidney stones can now be broken up without cuts or anesthesia, while the patient stays awake",
-    "For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself",
+    "For the first time in nine years, a paralyzed man fed himself at Thanksgiving using a robotic arm controlled by a computer chip implanted in his brain",
+    "Driverless taxis with no safety monitor aboard have passed 15 million estimated driverless miles, caused zero injuries across their first 3.1 million measured miles, and run in 8 U.S. cities",
+    "A once-a-day pill already approved to help adults with obesity lose weight is now approved and on sale for type 2 diabetes, and in all five trials adults taking it had a meaningful drop in average blood sugar",
+    "A computer assembled in Houston is now shipping, the first time that model has been assembled in the United States, and the new factory doubles the Houston site's footprint while Houston operations will create thousands of jobs",
+    "Adults whose multiple myeloma has come back or has not responded to treatment can now receive a drug after as few as 1 earlier treatment, instead of at least 4, and at 18 months an estimated 69.8% had not seen their cancer worsen, versus 26.9% on the comparison treatments",
+    "The first approved blood test for adults 50 and older screens for many types of cancer at once, including pancreatic, ovarian, and liver cancer, which currently have no routine screening test",
+    "The first commercial patients in the U.S. were treated by breaking up their kidney stones from outside the body, with no incision and no sedation or general anesthesia, while they stayed fully awake",
+    "For the first time, people with severe Sjogren's disease have an approved shot under the skin once every 4 weeks that lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across joints, lungs, kidneys, and nervous system",
 ]
 META_BITS = [
     'rel="canonical"',
@@ -463,9 +463,13 @@ def check_llms(errors):
         "https://neuralink.com/updates/robotic-arm-embodiment/",
         "https://www.tesla.com/robotaxi/safety",
         "Never feature nonprofits, charities, or donations.",
+        "A reader who reads ONLY the headlines must come away accurately educated about what actually happened and how it works. Every headline must state the concrete mechanism and real-world result in plain English, with zero vague or cutesy phrasing and zero company/brand names.",
     ):
         if bit not in text:
             fail(errors, f"llms.txt: missing {bit}")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "A reader who reads ONLY the headlines must come away accurately educated about what actually happened and how it works." not in readme:
+        fail(errors, "README.md: missing the headline-only reader rule")
 
 
 def local_path(url):

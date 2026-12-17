@@ -15,7 +15,7 @@ The Good Paper reports what went right. Each issue keeps verified stories of hum
 
 Published Wednesday, December 16, 2026. Covers December 8 to December 16, 2026.
 
-Lead: For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal.
+Lead: For the first time in nine years, a paralyzed man fed himself at Thanksgiving using a robotic arm controlled by a computer chip implanted in his brain.
 
 On December 8 Neuralink said the FDA approved a study of independent at-home use for participants in its CONVOY trial, with no engineers in the room. The implant reads the motor cortex and turns those signals into commands that move all seven joints at once, without switching modes.
 
@@ -28,30 +28,30 @@ Video: Neuralnauts: Billy controls a robotic arm with Neuralink. https://www.you
 
 Also this week:
 
-1. Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles. Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities, including Miami.
+1. Driverless taxis with no safety monitor aboard have passed 15 million estimated driverless miles, caused zero injuries across their first 3.1 million measured miles, and run in 8 U.S. cities. Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities, including Miami.
    - https://www.tesla.com/robotaxi/safety
    - https://teslanorth.com/2026/12/16/tesla-robotaxi-counter-15-million-estimated-miles/
    - https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/
 
-2. A once-a-day pill already used for obesity is now approved for type 2 diabetes. Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale. In all five trials, adults taking the once-daily pill had a meaningful drop in average blood sugar.
+2. A once-a-day pill already approved to help adults with obesity lose weight is now approved and on sale for type 2 diabetes, and in all five trials adults taking it had a meaningful drop in average blood sugar. Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale. In all five trials, adults taking the once-daily pill had a meaningful drop in average blood sugar.
    - https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus
    - https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill
 
-3. Apple starts assembling Mac minis in Houston, a first for that Mac. On December 15, 2026 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. The new factory doubles the Houston site's footprint, and Apple's Houston operations will create thousands of jobs.
+3. A computer assembled in Houston is now shipping, the first time that model has been assembled in the United States, and the new factory doubles the Houston site's footprint while Houston operations will create thousands of jobs. On December 15, 2026 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. The new factory doubles the Houston site's footprint, and Apple's Houston operations will create thousands of jobs.
    - https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/
    - https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html
 
-4. A myeloma drug that kept cancer from worsening far longer can now be used earlier. On December 10, 2026 Tecvayli was approved for more adults with relapsed or refractory multiple myeloma, after as few as 1 earlier treatment. In the trial, at 18 months an estimated 69.8% of patients on Tecvayli had not seen their cancer worsen, versus 26.9% on the comparison treatments.
+4. Adults whose multiple myeloma has come back or has not responded to treatment can now receive a drug after as few as 1 earlier treatment, instead of at least 4, and at 18 months an estimated 69.8% had not seen their cancer worsen, versus 26.9% on the comparison treatments. On December 10, 2026 Tecvayli was approved for more adults with relapsed or refractory multiple myeloma, after as few as 1 earlier treatment. In the trial, at 18 months an estimated 69.8% of patients on Tecvayli had not seen their cancer worsen, versus 26.9% on the comparison treatments.
    - https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma
    - https://www.onclive.com/view/fda-approves-teclistamab-for-early-r-r-myeloma
 
-5. One blood draw can now screen adults 50 and older for dozens of cancers, including many with no routine screening test. On December 15, 2026 the FDA approved Galleri, from GRAIL in Sunnyvale, California. It can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.
+5. The first approved blood test for adults 50 and older screens for many types of cancer at once, including pancreatic, ovarian, and liver cancer, which currently have no routine screening test. On December 15, 2026 the FDA approved Galleri, from GRAIL in Sunnyvale, California. It can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.
    - https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older
 
-6. Kidney stones can now be broken up without cuts or anesthesia, while the patient stays awake. On December 16, 2026 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health.
+6. The first commercial patients in the U.S. were treated by breaking up their kidney stones from outside the body, with no incision and no sedation or general anesthesia, while they stayed fully awake. On December 16, 2026 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health.
    - https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html
 
-7. For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself. Until now, people with severe Sjogren's disease had no approved medicine targeting the disease itself, only ways to manage symptoms. Novartis's Khondaya, approved December 15 as a shot under the skin once every 4 weeks, lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across their joints, lungs, kidneys, and nervous system.
+7. For the first time, people with severe Sjogren's disease have an approved shot under the skin once every 4 weeks that lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across joints, lungs, kidneys, and nervous system. Until now, people with severe Sjogren's disease had no approved medicine targeting the disease itself, only ways to manage symptoms. Novartis's Khondaya, approved December 15 as a shot under the skin once every 4 weeks, lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across their joints, lungs, kidneys, and nervous system.
    - https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition
    - https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease
 
@@ -64,6 +64,8 @@ Never feature nonprofits, charities, or donations.
 No FDA boilerplate, side-effect warnings, or defensive wet-blanket caveats. Do not write "The label warns...", "remain investigational", "does not replace routine screening", or anything in that family. Keep each story on the breakthrough and the real-world impact.
 
 Every story must clearly explain why the breakthrough is great for real people (what changes in their lives, what results they got, and what they had before), not just define a condition or announce an approval.
+
+A reader who reads ONLY the headlines must come away accurately educated about what actually happened and how it works. Every headline must state the concrete mechanism and real-world result in plain English, with zero vague or cutesy phrasing and zero company/brand names.
 
 Story kickers are topics, such as "Cancer screening" or "Kidney stones". Never use a city or suburb name as a kicker.
 
