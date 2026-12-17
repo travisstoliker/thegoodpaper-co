@@ -58,12 +58,12 @@ REQUIRED_FILES = [
 ]
 HEADLINES = [
     "For the first time in nine years, a paralyzed man fed himself at Thanksgiving using a robotic arm controlled by a computer chip implanted in his brain",
-    "Driverless taxis with no safety monitor aboard have passed 15 million estimated driverless miles, caused zero injuries across their first 3.1 million measured miles, and run in 8 U.S. cities",
-    "A once-a-day pill already approved to help adults with obesity lose weight is now approved and on sale for type 2 diabetes, and in all five trials adults taking it had a meaningful drop in average blood sugar",
-    "Adults whose multiple myeloma has come back or has not responded to treatment can now receive a drug after as few as 1 earlier treatment, instead of at least 4, and at 18 months an estimated 69.8% had not seen their cancer worsen, versus 26.9% on the comparison treatments",
-    "The first approved blood test for adults 50 and older screens for many types of cancer at once, including pancreatic, ovarian, and liver cancer, which currently have no routine screening test",
-    "The first commercial patients in the U.S. were treated by breaking up their kidney stones from outside the body, with no incision and no sedation or general anesthesia, while they stayed fully awake",
-    "For the first time, people with severe Sjogren's disease have an approved shot under the skin once every 4 weeks that lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across joints, lungs, kidneys, and nervous system",
+    "Driverless taxis with no safety monitor now run in 8 U.S. cities and passed 15 million miles",
+    "A daily weight-loss pill is now FDA approved to lower blood sugar in adults with type 2 diabetes",
+    "An expanded immunotherapy kept cancer from worsening in nearly 70% of relapsed multiple myeloma patients",
+    "The first approved multi-cancer blood test screens adults 50 and older for pancreatic, ovarian, liver, and dozens of other cancers",
+    "Doctors began breaking up kidney stones from outside the body using ultrasound, with no surgery or anesthesia",
+    "The FDA approved the first monthly shot that calms the immune attack in severe Sjogren's disease",
 ]
 META_BITS = [
     'rel="canonical"',
