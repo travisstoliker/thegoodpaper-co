@@ -11,7 +11,7 @@ export function unsubscribeUrlFor(token) {
 const STORIES = [
   {
     kicker: "The lead",
-    headline: "For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal",
+    headline: "For the first time in nine years, a paralyzed man fed himself at Thanksgiving using a robotic arm controlled by a computer chip implanted in his brain",
     deck: "On December 8 Neuralink said the FDA approved a study of independent at-home use of its brain implant and robotic arm for participants in its CONVOY trial, with no engineers in the room. The implant reads the motor cortex and turns those signals into commands that move all seven joints of the robotic arm at once, without switching modes.",
     sources: [
       ["Neuralink", "https://neuralink.com/updates/robotic-arm-embodiment/"],
@@ -24,7 +24,7 @@ const STORIES = [
   },
   {
     kicker: "Driverless taxis",
-    headline: "Driverless taxis now run in 8 U.S. cities and passed 15 million estimated driverless miles",
+    headline: "Driverless taxis with no safety monitor aboard have passed 15 million estimated driverless miles, caused zero injuries across their first 3.1 million measured miles, and run in 8 U.S. cities",
     deck: "Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities: Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio, and Tampa. Tesla's Cybercab opened to public riders in Miami on December 10.",
     sources: [
       ["Tesla Safety", "https://www.tesla.com/robotaxi/safety"],
@@ -34,7 +34,7 @@ const STORIES = [
   },
   {
     kicker: "Type 2 diabetes",
-    headline: "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
+    headline: "A once-a-day pill already approved to help adults with obesity lose weight is now approved and on sale for type 2 diabetes, and in all five trials adults taking it had a meaningful drop in average blood sugar",
     deck: "Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale. In all five trials, adults taking the once-daily pill had a meaningful drop in average blood sugar.",
     sources: [
       ["FDA", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"],
@@ -43,7 +43,7 @@ const STORIES = [
   },
   {
     kicker: "Multiple myeloma",
-    headline: "A myeloma drug that kept cancer from worsening far longer can now be used earlier",
+    headline: "Adults whose multiple myeloma has come back or has not responded to treatment can now receive a drug after as few as 1 earlier treatment, instead of at least 4, and at 18 months an estimated 69.8% had not seen their cancer worsen, versus 26.9% on the comparison treatments",
     deck: "On December 10 Tecvayli was approved for more adults with relapsed or refractory multiple myeloma. It can now be used after as few as 1 earlier treatment, instead of at least 4. In the trial, at 18 months an estimated 69.8% of patients on Tecvayli had not seen their cancer worsen, versus 26.9% on the comparison treatments.",
     sources: [
       ["FDA", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"],
@@ -52,7 +52,7 @@ const STORIES = [
   },
   {
     kicker: "Cancer screening",
-    headline: "One blood draw can now screen adults 50 and older for dozens of cancers, including many with no routine screening test",
+    headline: "The first approved blood test for adults 50 and older screens for many types of cancer at once, including pancreatic, ovarian, and liver cancer, which currently have no routine screening test",
     deck: "On December 15 the FDA approved Galleri, from GRAIL in Sunnyvale, California, the first approved blood test that screens for many types of cancer at once. It is for adults 50 and older, and it can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.",
     sources: [
       ["FDA", "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"],
@@ -60,7 +60,7 @@ const STORIES = [
   },
   {
     kicker: "Kidney stones",
-    headline: "Kidney stones can now be broken up without cuts or anesthesia, while the patient stays awake",
+    headline: "The first commercial patients in the U.S. were treated by breaking up their kidney stones from outside the body, with no incision and no sedation or general anesthesia, while they stayed fully awake",
     deck: "On December 16 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health. It breaks up kidney stones from outside the body, with no incision and no sedation or general anesthesia, while the patient stays fully awake. The company says kidney stones affect about 1 in 10 Americans.",
     sources: [
       ["SonoMotion", "https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html"],
@@ -68,7 +68,7 @@ const STORIES = [
   },
   {
     kicker: "Sjogren's disease",
-    headline: "For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself",
+    headline: "For the first time, people with severe Sjogren's disease have an approved shot under the skin once every 4 weeks that lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across joints, lungs, kidneys, and nervous system",
     deck: "Until now, people with severe Sjogren's disease had no approved medicine targeting the disease itself, only ways to manage symptoms. Novartis's Khondaya, approved December 15 as a shot under the skin once every 4 weeks, lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across their joints, lungs, kidneys, and nervous system.",
     sources: [
       ["FDA", "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition"],
