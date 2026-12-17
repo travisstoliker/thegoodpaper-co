@@ -14,7 +14,7 @@ Issue No. 1 is dated December 16, 2026 and covers December 8 to December 16, 202
 - Do not invent facts, numbers, or quotes. Start from the sources, then write.
 - Do not use an em dash (U+2014) or an en dash (U+2013) anywhere in the repository: HTML, CSS, JS, XML, `llms.txt`, this README, comments, alt text, or copy. Use commas, periods, colons, parentheses, or hyphens.
 
-The voice of the paper is the motto on the front page: traditional news answers what is the worst thing that happened in the world today. This paper answers what is the best thing.
+The voice of the paper is the motto on the front page: Traditional news asks what went worst. This paper asks what went best.
 
 ## File layout
 
@@ -27,6 +27,12 @@ llms.txt                       Description for language models
 og-image.png                   Social preview, 1200 by 630
 favicon.svg                    Browser icon
 css/styles.css                 Broadsheet stylesheet
+schema.sql                     D1 table for subscribers
+js/subscribe.js                Signup form, stays on this site
+functions/api/subscribe.js     Pages Function: POST /api/subscribe
+functions/api/unsubscribe.js   Pages Function: unsubscribe link
+functions/_lib/latest-issue.js Issue No. 1 as the welcome email
+functions/_lib/subscribers.js  Shared D1 table setup
 404.html                       Unknown-address page
 _headers                       Cloudflare Pages headers
 scripts/verify.py              Dash, markup, feed, image, and link checks
@@ -44,6 +50,8 @@ python3 -m http.server 8080
 ```
 
 Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Also check `/archive/`, `/issues/2026-12-16/`, `/feed.xml`, and `/llms.txt`.
+
+That static server does not run Pages Functions. `/api/subscribe` runs on Cloudflare Pages once the `DB` binding and `RESEND_API_KEY` are set.
 
 Run the checker before you commit:
 
@@ -71,17 +79,31 @@ In the Pages project, add the custom domain `thegoodpaper.co`. If DNS is on Clou
 
 Pushing to `main` publishes the site. Confirm `/`, `/archive/`, `/issues/2026-12-16/`, `/feed.xml`, `/og-image.png`, and `/llms.txt` on the production URL after the deploy finishes.
 
-## Buttondown
+## Mail list
 
-The weekly issue is a free email, sent through Buttondown. The account username is `stoliker`.
+The weekly issue is a free email. Readers subscribe on thegoodpaper.co and stay on thegoodpaper.co. Issue No. 1 is sent as soon as they sign up. The page does not name the company that delivers the mail.
 
-The signup form on the front page, the archive, and each issue page posts directly to:
+The signup form on the front page, the archive, and each issue page posts to `/api/subscribe` with `method="post"` and an email input (`type="email"`, `name="email"`, `required`). The button reads "Subscribe free". A note under the form says it is a free weekly issue, delivered by email.
 
-`https://buttondown.com/api/emails/embed-subscribe/stoliker`
+`/js/subscribe.js` posts JSON to `/api/subscribe` when JavaScript is available, disables the button while the request is in flight, and writes the confirmation or the error inside the signup box. It also shows the confirmation when the URL contains `?subscribed=1`. Without JavaScript, the browser posts the form. The function answers that plain post with `303` to the same path plus `?subscribed=1#subscribe`.
 
-The form uses `method="post"`, an email input (`type="email"`, `name="email"`, `required`), and `<input type="hidden" value="1" name="embed" />`. The button reads "Subscribe free". A note under the form says it is a free weekly issue, delivered by email.
+`functions/api/subscribe.js` is the Cloudflare Pages Function for `POST /api/subscribe`. It reads three bindings:
 
-Do not replace that form with a script that only pretends to subscribe. Addresses should reach Buttondown.
+| Binding | Required | Purpose |
+| --- | --- | --- |
+| `DB` | yes | D1 database. The binding name in the Pages project is `DB`. |
+| `RESEND_API_KEY` | yes | Encrypted secret. The function sends `Authorization: Bearer` plus this value to `POST https://api.resend.com/emails`. |
+| `FROM_EMAIL` | no | From address. The default is `The Good Paper <hello@thegoodpaper.co>`. |
+
+Create a D1 database and attach it to the Pages project with the variable name `DB`. Apply `schema.sql` to that database. The function also runs `CREATE TABLE IF NOT EXISTS subscribers` before it writes, so the first signup still works if the table is missing. Columns: `id`, `email` (unique, case insensitive), `status` (`active` by default), `unsubscribe_token` (unique), `created_at`, and `unsubscribed_at`.
+
+A new address is stored as `active` and receives Issue No. 1 immediately. The letter is `functions/_lib/latest-issue.js`. Subject: `The Good Paper, Issue No. 1: December 16, 2026`. The letter links to `https://thegoodpaper.co/issues/2026-12-16/` and to `https://thegoodpaper.co/api/unsubscribe?token=...`. The send sets `List-Unsubscribe` and `List-Unsubscribe-Post` so a mail app can unsubscribe in one step.
+
+If the address is already `active`, the function does not send another copy. The JSON response is `{ ok: true, alreadySubscribed: true, message: "You are already on the list for The Good Paper." }`. If the address was `unsubscribed`, it becomes `active` again (`unsubscribed_at` cleared) and Issue No. 1 is sent.
+
+`GET /api/unsubscribe?token=...` marks that row `unsubscribed`, sets `unsubscribed_at` to the current time, and shows a short page on thegoodpaper.co with a link back to `https://thegoodpaper.co/`. `POST` to the same path returns HTTP 200 for one-click unsubscribe.
+
+The address in `FROM_EMAIL` has to be on a domain the mail account is allowed to send from, or the letter will not go out. Do not commit `RESEND_API_KEY`. Do not put the key in a page, a log line, or an error the reader can see. Do not replace the form with a script that only pretends to subscribe. Addresses should reach the list through `/api/subscribe`.
 
 ## Cloudflare Web Analytics
 
@@ -100,11 +122,11 @@ Keep that tag on every new HTML page, including future issues and the archive.
 1. Pick the issue date (`YYYY-MM-DD`) and the days the issue covers.
 2. Verify each story against a primary source. Record the date and the URL. Drop any item you cannot source.
 3. Drop nonprofits, charities, and donations, even when the underlying news is real.
-4. Write `/issues/YYYY-MM-DD/index.html` in the same broadsheet as Issue No. 1. Use root-absolute asset paths. Include the Buttondown form, the RSS link, the social meta tags, the canonical URL `https://thegoodpaper.co/issues/YYYY-MM-DD/`, and the analytics beacon.
+4. Write `/issues/YYYY-MM-DD/index.html` in the same broadsheet as Issue No. 1. Use root-absolute asset paths. Include the signup form (`action="/api/subscribe"`), `/js/subscribe.js`, the RSS link, the social meta tags, the canonical URL `https://thegoodpaper.co/issues/YYYY-MM-DD/`, and the analytics beacon.
 5. Copy that issue onto `/index.html`. Point the front page canonical URL and `og:url` at `https://thegoodpaper.co/`. Keep a visible link to the permanent issue.
 6. Add the issue to `/archive/index.html` with the date, the lead headline, and a link to `/issues/YYYY-MM-DD/`.
 7. Add an `<item>` to `/feed.xml`. Set `<link>` and `<guid>` to the permanent issue URL. Update `<lastBuildDate>`.
-8. Update `/llms.txt` with the new issue summary and its primary source links.
+8. Update `/llms.txt` with the new issue summary and its primary source links. Update `functions/_lib/latest-issue.js` when a new subscriber should receive that issue instead of Issue No. 1.
 9. If the social image should change, run `python3 scripts/make_og_image.py` and keep the file at 1200 by 630. The script looks for Playfair Display and Libre Baskerville in `/tmp/fonts` or `fonts/`, then Liberation Serif.
-10. Run `python3 scripts/verify.py`. Fix anything it reports. Preview from the repository root and click the new issue, the archive, the feed, and the signup form (the form should post to Buttondown, not to a dummy address).
+10. Run `python3 scripts/verify.py`. Fix anything it reports. Preview from the repository root and click the new issue, the archive, the feed, and the signup form (the form should post to `/api/subscribe`, not to a third-party address).
 11. Commit and push to `main` so Cloudflare Pages can publish.

@@ -47,7 +47,7 @@
         <span>Price: Free</span>
       </p>
       <hr class="rule">
-      <p class="motto">Traditional news answers what is the worst thing that happened in the world today. This paper answers what is the best thing.</p>
+      <p class="motto"><span class="motto-sentence">Traditional news asks what went worst.</span> <span class="motto-sentence">This paper asks what went best.</span></p>
       <hr class="rule-thick">
       <nav class="folio" aria-label="Paper">
         <a href="/" aria-current="page">Latest</a>
@@ -126,7 +126,7 @@
       <p class="kicker center">The mail edition</p>
       <h2 id="mail-headline">Get the weekly issue</h2>
       <p class="deck">One email each week, with the paper. It is free.</p>
-      <form id="signup-form" action="https://buttondown.com/api/emails/embed-subscribe/stoliker" method="post">
+      <form id="signup-form" action="/api/subscribe" method="post">
         <div class="mail-form">
           <label class="field" for="signup-email">
             Email address
@@ -134,9 +134,10 @@
           </label>
           <button type="submit">Subscribe free</button>
         </div>
-        <input type="hidden" value="1" name="embed" />
         <p class="signup-note" id="signup-note">A free weekly issue, delivered by email.</p>
+        <p class="signup-status" id="signup-status" role="status" aria-live="polite" hidden></p>
       </form>
+      <script src="/js/subscribe.js" defer></script>
     </section>
 
     <p class="colophon">
