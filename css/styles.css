@@ -333,6 +333,15 @@ a:hover {
     padding-left: 1.1rem;
     padding-right: 0;
   }
+
+  /* After a full-width first brief, an even last brief sits alone
+     on the left. Span that row so both columns stay filled. */
+  .briefs:has(> .brief.wide:first-child) > .brief:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    border-right: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
 }
 
 .brief h3 {
