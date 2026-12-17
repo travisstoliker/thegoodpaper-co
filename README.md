@@ -101,7 +101,9 @@ A new address is stored as `active` and receives Issue No. 1 immediately. The le
 
 If the address is already `active`, the function does not send another copy. The JSON response is `{ ok: true, alreadySubscribed: true, message: "You are already on the list for The Good Paper." }`. If the address was `unsubscribed`, it becomes `active` again (`unsubscribed_at` cleared) and Issue No. 1 is sent.
 
-`GET /api/unsubscribe?token=...` marks that row `unsubscribed`, sets `unsubscribed_at` to the current time, and shows a short page on thegoodpaper.co with a link back to `https://thegoodpaper.co/`. `POST` to the same path returns HTTP 200 for one-click unsubscribe.
+`GET /api/unsubscribe?token=...` only shows a confirmation page. It does not change the list, so a mail scanner that prefetches the link cannot remove a reader. The page posts to `/api/unsubscribe` with a hidden token and a "Confirm unsubscribe" button. That POST shows "You have been unsubscribed" on thegoodpaper.co. A one-click mail client posts `List-Unsubscribe=One-Click` and gets HTTP 200 with the body `OK`.
+
+The signup form also has a hidden `website` field. If that field is filled, the function returns the usual success message and does not write to D1 or send mail. Each IP, from `CF-Connecting-IP`, may try to subscribe 5 times an hour. The counts live in `signup_rate_limits`. The sixth try gets HTTP 429.
 
 The address in `FROM_EMAIL` has to be on a domain the mail account is allowed to send from, or the letter will not go out. Do not commit `RESEND_API_KEY`. Do not put the key in a page, a log line, or an error the reader can see. Do not replace the form with a script that only pretends to subscribe. Addresses should reach the list through `/api/subscribe`.
 

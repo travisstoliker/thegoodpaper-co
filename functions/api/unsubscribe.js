@@ -1,5 +1,7 @@
 // Pages Function for /api/unsubscribe.
-// GET shows a page on this site. POST answers one-click unsubscribe with 200.
+// GET only shows a confirmation page. Scanners that prefetch links do not remove anyone.
+// POST removes the address: the confirm form gets an HTML page, and a one-click
+// mail client gets plain 200.
 
 import { ensureSubscribers } from "../_lib/subscribers.js";
 
@@ -7,32 +9,36 @@ const HOME = "https://thegoodpaper.co/";
 const TOKEN_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function onRequestGet(context) {
-  const token = await readToken(context.request);
-  const result = await markUnsubscribed(context, token);
-  const status = result === "gone" ? 404 : result === "down" ? 500 : 200;
-  return htmlResponse(status, result === "ok" ? "done" : result === "down" ? "down" : "invalid");
+  const token = tokenFromUrl(context.request);
+  if (!TOKEN_RE.test(token)) return htmlResponse(200, "invalid");
+  return htmlResponse(200, "confirm", token);
 }
 
 export async function onRequestPost(context) {
-  const token = await readToken(context.request);
-  const result = await markUnsubscribed(context, token);
-  if (result === "ok") {
-    return new Response("OK", {
-      status: 200,
+  const submission = await readSubmission(context.request);
+  const result = await markUnsubscribed(context, submission.token);
+  if (submission.oneClick) {
+    if (result === "ok") {
+      return new Response("OK", {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+        },
+      });
+    }
+    const status = result === "down" ? 500 : result === "gone" ? 404 : 400;
+    return new Response(result === "down" ? "Unavailable" : "Not valid", {
+      status,
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-store",
       },
     });
   }
-  const status = result === "down" ? 500 : result === "gone" ? 404 : 400;
-  return new Response(result === "down" ? "Unavailable" : "Not valid", {
-    status,
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
-  });
+  const status = result === "gone" ? 404 : result === "down" ? 500 : 200;
+  const kind = result === "ok" ? "done" : result === "down" ? "down" : "invalid";
+  return htmlResponse(status, kind);
 }
 
 async function markUnsubscribed(context, token) {
@@ -57,31 +63,44 @@ async function markUnsubscribed(context, token) {
   }
 }
 
-async function readToken(request) {
+function tokenFromUrl(request) {
   const url = new URL(request.url);
-  const fromQuery = (url.searchParams.get("token") || "").trim();
-  if (fromQuery) return fromQuery;
-  if (request.method !== "POST") return "";
-  const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
-  try {
-    if (contentType.includes("application/json")) {
-      const data = await request.json();
-      if (data && typeof data.token === "string") return data.token.trim();
-      return "";
-    }
-    if (!contentType || contentType.includes("application/x-www-form-urlencoded") || contentType.includes("multipart/form-data")) {
-      const form = await request.formData();
-      const value = form.get("token");
-      return typeof value === "string" ? value.trim() : "";
-    }
-  } catch (err) {
-    return "";
-  }
-  return "";
+  return (url.searchParams.get("token") || "").trim();
 }
 
-function htmlResponse(status, kind) {
-  return new Response(page(kind), {
+async function readSubmission(request) {
+  let token = tokenFromUrl(request);
+  let oneClick = false;
+  const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
+  try {
+    if (contentType.includes("multipart/form-data")) {
+      const form = await request.formData();
+      if (!token) token = textValue(form.get("token"));
+      if (textValue(form.get("List-Unsubscribe")) === "One-Click") oneClick = true;
+      return { token, oneClick };
+    }
+    const raw = await request.text();
+    if (contentType.includes("application/json")) {
+      const data = JSON.parse(raw);
+      if (!token && data && typeof data.token === "string") token = data.token.trim();
+      return { token, oneClick };
+    }
+    const params = new URLSearchParams(raw);
+    if (!token) token = (params.get("token") || "").trim();
+    if ((params.get("List-Unsubscribe") || "") === "One-Click") oneClick = true;
+    if (/List-Unsubscribe=One-Click/i.test(raw)) oneClick = true;
+  } catch (err) {
+    return { token, oneClick };
+  }
+  return { token, oneClick };
+}
+
+function textValue(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function htmlResponse(status, kind, token) {
+  return new Response(page(kind, token || ""), {
     status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
@@ -92,18 +111,38 @@ function htmlResponse(status, kind) {
   });
 }
 
-function page(kind) {
-  const title = kind === "done" ? "Unsubscribed | The Good Paper" : "Unsubscribe | The Good Paper";
-  const headline = kind === "done"
-    ? "You are off the list"
-    : kind === "down"
-      ? "The list is not available right now"
-      : "This unsubscribe link is not valid";
-  const deck = kind === "done"
-    ? "The next issue will not be sent to you. You can join again any time from the paper."
-    : kind === "down"
-      ? "Please try the link again in a little while."
-      : "The link may be old, or it may have been typed wrong.";
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function page(kind, token) {
+  const title = kind === "done"
+    ? "Unsubscribed | The Good Paper"
+    : "Unsubscribe | The Good Paper";
+  const headline = kind === "confirm"
+    ? "Unsubscribe from The Good Paper?"
+    : kind === "done"
+      ? "You have been unsubscribed"
+      : kind === "down"
+        ? "The list is not available right now"
+        : "This unsubscribe link is not valid";
+  const deck = kind === "confirm"
+    ? "This stops the weekly issue. You can still read the paper."
+    : kind === "done"
+      ? "The next issue will not be sent to you. You can join again any time from the paper."
+      : kind === "down"
+        ? "Please try the link again in a little while."
+        : "The link may be old, or it may have been typed wrong.";
+  const action = kind === "confirm"
+    ? `<form class="confirm-form" method="post" action="/api/unsubscribe">
+        <input type="hidden" name="token" value="${escapeHtml(token)}">
+        <button type="submit">Confirm unsubscribe</button>
+      </form>`
+    : `<p class="read-line"><a class="read-link" href="${HOME}">Back to The Good Paper</a></p>`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -148,7 +187,7 @@ function page(kind) {
       <p class="kicker center">The mail list</p>
       <h2 class="headline">${headline}</h2>
       <p class="deck">${deck}</p>
-      <p class="read-line"><a class="read-link" href="${HOME}">Back to The Good Paper</a></p>
+      ${action}
     </section>
     <p class="colophon">
       <a href="${HOME}">thegoodpaper.co</a>

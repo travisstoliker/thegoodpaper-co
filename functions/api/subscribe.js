@@ -3,7 +3,7 @@
 // context.env.FROM_EMAIL is optional. Responses never include secrets.
 
 import { latestIssue, unsubscribeUrlFor } from "../_lib/latest-issue.js";
-import { ensureSubscribers } from "../_lib/subscribers.js";
+import { ensureSignupRateLimits, ensureSubscribers } from "../_lib/subscribers.js";
 
 const SEND_URL = "https://api.resend.com/emails";
 const SUCCESS_MESSAGE = "You are in. Issue No. 1 is on its way to your inbox now.";
@@ -11,7 +11,10 @@ const ALREADY_MESSAGE = "You are already on the list for The Good Paper.";
 const INVALID_MESSAGE = "Enter a valid email address.";
 const UNAVAILABLE_MESSAGE = "The list is not available right now. Please try again later.";
 const FAILED_MESSAGE = "The issue could not be sent. Please try again.";
+const RATE_MESSAGE = "Too many tries from this connection. Please try again in a little while.";
 const DEFAULT_FROM = "The Good Paper <hello@thegoodpaper.co>";
+const WINDOW_SECONDS = 60 * 60;
+const MAX_ATTEMPTS = 5;
 
 const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
@@ -19,9 +22,9 @@ export async function onRequestPost(context) {
   const request = context.request;
   const wantsJson = prefersJson(request);
 
-  let email = "";
+  let submission;
   try {
-    email = await readEmail(request);
+    submission = await readSubmission(request);
   } catch (err) {
     return finish(request, wantsJson, 400, {
       ok: false,
@@ -29,14 +32,11 @@ export async function onRequestPost(context) {
     });
   }
 
-  if (!isValidEmail(email)) {
-    return finish(request, wantsJson, 400, {
-      ok: false,
-      message: INVALID_MESSAGE,
-    });
+  if (submission.trap) {
+    return pretendSuccess();
   }
-  email = email.toLowerCase();
 
+  let email = submission.email;
   const db = context.env && context.env.DB;
   if (!db || typeof db.prepare !== "function") {
     return finish(request, wantsJson, 500, {
@@ -48,6 +48,25 @@ export async function onRequestPost(context) {
   let existing;
   try {
     await ensureSubscribers(db);
+    await ensureSignupRateLimits(db);
+    const allowed = await allowAttempt(db, request);
+    if (!allowed) return tooMany(request, wantsJson);
+  } catch (err) {
+    return finish(request, wantsJson, 500, {
+      ok: false,
+      message: UNAVAILABLE_MESSAGE,
+    });
+  }
+
+  if (!isValidEmail(email)) {
+    return finish(request, wantsJson, 400, {
+      ok: false,
+      message: INVALID_MESSAGE,
+    });
+  }
+  email = email.toLowerCase();
+
+  try {
     existing = await db.prepare(
       "SELECT status, unsubscribe_token, unsubscribed_at FROM subscribers WHERE email = ?"
     ).bind(email).first();
@@ -220,16 +239,115 @@ function prefersJson(request) {
   return jsonQ > 0 && jsonQ >= htmlQ;
 }
 
-async function readEmail(request) {
+async function readSubmission(request) {
   const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
   if (contentType.includes("application/json")) {
     const data = await request.json();
-    if (!data || typeof data !== "object" || Array.isArray(data)) return "";
-    return typeof data.email === "string" ? data.email.trim() : "";
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return { email: "", trap: "" };
+    }
+    return {
+      email: typeof data.email === "string" ? data.email.trim() : "",
+      trap: trapValue(data.website) || trapValue(data.company),
+    };
   }
   const form = await request.formData();
-  const value = form.get("email");
+  const email = form.get("email");
+  return {
+    email: typeof email === "string" ? email.trim() : "",
+    trap: trapValue(form.get("website")) || trapValue(form.get("company")),
+  };
+}
+
+function trapValue(value) {
   return typeof value === "string" ? value.trim() : "";
+}
+
+function clientIp(request) {
+  const raw = request.headers.get("CF-Connecting-IP") || "";
+  const ip = raw.trim().slice(0, 128);
+  return ip || "unknown";
+}
+
+async function allowAttempt(db, request) {
+  const now = Math.floor(Date.now() / 1000);
+  const windowStart = now - (now % WINDOW_SECONDS);
+  const ip = clientIp(request);
+  await db.prepare(
+    "DELETE FROM signup_rate_limits WHERE window_start < ?"
+  ).bind(windowStart).run();
+  await db.prepare(
+    `INSERT INTO signup_rate_limits (ip, window_start, count) VALUES (?, ?, 1)
+     ON CONFLICT(ip, window_start) DO UPDATE SET count = count + 1`
+  ).bind(ip, windowStart).run();
+  const row = await db.prepare(
+    "SELECT count FROM signup_rate_limits WHERE ip = ? AND window_start = ?"
+  ).bind(ip, windowStart).first();
+  const count = row ? Number(row.count) : 1;
+  return count <= MAX_ATTEMPTS;
+}
+
+function pretendSuccess() {
+  return new Response(JSON.stringify({
+    ok: true,
+    message: SUCCESS_MESSAGE,
+  }), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+function tooMany(request, wantsJson) {
+  if (!wantsJson) {
+    return new Response(ratePage(), {
+      status: 429,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": String(WINDOW_SECONDS),
+      },
+    });
+  }
+  return new Response(JSON.stringify({
+    ok: false,
+    message: RATE_MESSAGE,
+  }), {
+    status: 429,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Retry-After": String(WINDOW_SECONDS),
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+function ratePage() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Please wait | The Good Paper</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <article class="sheet">
+    <header class="mast">
+      <h1 class="nameplate">The Good Paper</h1>
+    </header>
+    <section class="notice">
+      <h2 class="headline">Please wait</h2>
+      <p class="deck">${RATE_MESSAGE}</p>
+      <p class="read-line"><a class="read-link" href="/#subscribe">Back to the paper</a></p>
+    </section>
+  </article>
+</body>
+</html>`;
 }
 
 function isValidEmail(email) {

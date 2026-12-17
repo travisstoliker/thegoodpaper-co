@@ -9,6 +9,17 @@ export const CREATE_SUBSCRIBERS_SQL = `CREATE TABLE IF NOT EXISTS subscribers (
   unsubscribed_at TEXT
 )`;
 
+export const CREATE_SIGNUP_RATE_LIMITS_SQL = `CREATE TABLE IF NOT EXISTS signup_rate_limits (
+  ip TEXT NOT NULL,
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (ip, window_start)
+)`;
+
 export async function ensureSubscribers(db) {
   await db.prepare(CREATE_SUBSCRIBERS_SQL).run();
+}
+
+export async function ensureSignupRateLimits(db) {
+  await db.prepare(CREATE_SIGNUP_RATE_LIMITS_SQL).run();
 }

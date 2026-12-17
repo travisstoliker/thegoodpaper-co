@@ -9,3 +9,10 @@ CREATE TABLE IF NOT EXISTS subscribers (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   unsubscribed_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS signup_rate_limits (
+  ip TEXT NOT NULL,
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (ip, window_start)
+);

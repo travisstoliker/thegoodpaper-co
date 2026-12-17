@@ -488,6 +488,38 @@ a:hover {
   opacity: 0.6;
 }
 
+.signup-trap {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.confirm-form {
+  margin: 0.9rem auto 0;
+  text-align: center;
+}
+
+.confirm-form button {
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 0.7rem 0.95rem;
+  cursor: pointer;
+}
+
+.confirm-form button:hover {
+  background: #3a2c22;
+}
+
 .colophon {
   margin: 1.2rem 0 0;
   text-align: center;

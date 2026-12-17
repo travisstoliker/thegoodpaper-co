@@ -183,6 +183,11 @@ def check_form(errors):
             "A free weekly issue, delivered by email.",
             'src="/js/subscribe.js"',
             'id="signup-status"',
+            'name="website"',
+            'aria-hidden="true"',
+            'tabindex="-1"',
+            'autocomplete="off"',
+            'class="signup-trap"',
         ]
         for bit in needed:
             if bit not in text:
@@ -220,6 +225,12 @@ def check_subscribe(errors):
         "subscribed",
         "303",
         "ensureSubscribers",
+        "ensureSignupRateLimits",
+        "CF-Connecting-IP",
+        "signup_rate_limits",
+        "website",
+        "429",
+        "Too many tries from this connection. Please try again in a little while.",
     ]
     for bit in needed:
         if bit not in text:
@@ -233,7 +244,8 @@ def check_subscribe(errors):
         'fetch("/api/subscribe"',
         '"Content-Type": "application/json"',
         '"Accept": "application/json"',
-        "JSON.stringify({ email: email })",
+        "JSON.stringify({ email: email, website: website })",
+        "input[name='website']",
         "subscribed",
         "You are in. Issue No. 1 is on its way to your inbox now.",
         "You are already on the list for The Good Paper.",
@@ -251,10 +263,21 @@ def check_subscribe(errors):
         " created_at TEXT NOT NULL DEFAULT (datetime('now')),"
         " unsubscribed_at TEXT"
     )
+    rate = (
+        "CREATE TABLE IF NOT EXISTS signup_rate_limits ("
+        " ip TEXT NOT NULL,"
+        " window_start INTEGER NOT NULL,"
+        " count INTEGER NOT NULL,"
+        " PRIMARY KEY (ip, window_start)"
+    )
     if create not in squash(schema):
         fail(errors, "schema.sql: subscribers table does not match the expected columns")
     if create not in squash(shared):
         fail(errors, "functions/_lib/subscribers.js: subscribers table does not match schema.sql")
+    if rate not in squash(schema):
+        fail(errors, "schema.sql: missing signup_rate_limits")
+    if rate not in squash(shared):
+        fail(errors, "functions/_lib/subscribers.js: missing signup_rate_limits")
     letter = (ROOT / "functions" / "_lib" / "latest-issue.js").read_text(encoding="utf-8")
     for bit in (
         "export function latestIssue",
@@ -281,12 +304,20 @@ def check_subscribe(errors):
         "export async function onRequestPost",
         "status = 'unsubscribed'",
         "unsubscribed_at = datetime('now')",
-        "You are off the list",
+        "Unsubscribe from The Good Paper?",
+        "Confirm unsubscribe",
+        'method="post" action="/api/unsubscribe"',
+        'name="token"',
+        "You have been unsubscribed",
+        "List-Unsubscribe=One-Click",
         "https://thegoodpaper.co/",
         'data-cf-beacon=',
     ):
         if bit not in unsub:
             fail(errors, f"functions/api/unsubscribe.js: missing {bit}")
+    get_fn = unsub.split("export async function onRequestGet", 1)[-1].split("export async function onRequestPost", 1)[0]
+    if "markUnsubscribed" in get_fn or "UPDATE" in get_fn:
+        fail(errors, "functions/api/unsubscribe.js: GET must not unsubscribe")
     vendor = "button" + "down"
     old_embed = "embed-" + "subscribe"
     quiet_files = [
