@@ -57,7 +57,7 @@ REQUIRED_FILES = [
 ]
 HEADLINES = [
     "For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal",
-    "Driverless taxis spread to 8 U.S. cities, and Tesla logged 3.1 million miles with no injuries it caused",
+    "Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles",
     "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
     "Apple starts assembling Mac minis in Houston, a first for that Mac",
     "A myeloma drug that kept cancer from worsening far longer can now be used earlier",

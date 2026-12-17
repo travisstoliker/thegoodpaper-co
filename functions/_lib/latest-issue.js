@@ -21,20 +21,20 @@ const STORIES = [
   },
   {
     kicker: "Driverless taxis",
-    headline: "Driverless taxis spread to 8 U.S. cities, and Tesla logged 3.1 million miles with no injuries it caused",
-    deck: "Tesla's Cybercab opened to public riders in Miami on December 10. Tesla's robotaxi service lists 8 U.S. cities: Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio, and Tampa. Tesla's safety report counts 3,112,541 miles driven with no safety monitor aboard, from January 22 to October 18, 2026, with 0 people injured by a robotaxi. 36,640 people died in traffic crashes in the United States in 2025, according to an NHTSA estimate.",
+    headline: "Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles",
+    deck: "Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities: Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio, and Tampa. Tesla's Cybercab opened to public riders in Miami on December 10.",
     sourceLabel: "Sources",
     sources: [
+      ["Tesla North, December 16, 2026", "https://teslanorth.com/2026/12/16/tesla-robotaxi-counter-15-million-estimated-miles/"],
+      ["Tesla Robotaxi safety report", "https://www.tesla.com/robotaxi/safety"],
       ["CBS Miami, December 10, 2026", "https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/"],
       ["Miami New Times, December 11, 2026", "https://www.miaminewtimes.com/news/tesla-launches-cybercabs-in-miami-with-5-rides-40603573/"],
-      ["Tesla robotaxi safety report", "https://www.tesla.com/robotaxi/safety"],
-      ["Smart Cities Dive, on the NHTSA estimate", "https://www.smartcitiesdive.com/news/us-traffic-deaths-decline-2025-nhtsa/816438/"],
     ],
   },
   {
     kicker: "Type 2 diabetes",
     headline: "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
-    deck: "Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale. The label warns of thyroid C-cell tumors.",
+    deck: "Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale.",
     sourceLabel: "Sources",
     sources: [
       ["FDA, December 11, 2026", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"],
@@ -45,7 +45,7 @@ const STORIES = [
   {
     kicker: "Houston",
     headline: "Apple starts assembling Mac minis in Houston, a first for that Mac",
-    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. Apple has assembled the Mac Pro in Austin since 2013, and Mac mini parts still come from around the world.",
+    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. Apple has assembled the Mac Pro in Austin since 2013.",
     sourceLabel: "Sources",
     sources: [
       ["Apple, December 15, 2026", "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"],
@@ -56,7 +56,7 @@ const STORIES = [
   {
     kicker: "Multiple myeloma",
     headline: "A myeloma drug that kept cancer from worsening far longer can now be used earlier",
-    deck: "On December 10 Tecvayli was approved for more adults with relapsed or refractory multiple myeloma. It can now be used after as few as 1 earlier treatment, instead of at least 4. In the trial, at 18 months an estimated 69.8% of patients on Tecvayli had not seen their cancer worsen, versus 26.9% on the comparison treatments. The label warns that cytokine release syndrome and neurologic toxicity can be fatal, and the drug is sold only through a restricted program.",
+    deck: "On December 10 Tecvayli was approved for more adults with relapsed or refractory multiple myeloma. It can now be used after as few as 1 earlier treatment, instead of at least 4. In the trial, at 18 months an estimated 69.8% of patients on Tecvayli had not seen their cancer worsen, versus 26.9% on the comparison treatments.",
     sourceLabel: "Sources",
     sources: [
       ["FDA, December 10, 2026", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"],
@@ -66,7 +66,7 @@ const STORIES = [
   {
     kicker: "Sunnyvale",
     headline: "One blood draw can now screen adults 50 and older for dozens of cancers, including many with no routine screening test",
-    deck: "On December 15 the FDA approved Galleri, from GRAIL in Sunnyvale, California, the first approved blood test that screens for many types of cancer at once. It is for adults 50 and older, and it can look for cancers such as pancreatic, ovarian, and liver cancer, which are often found late. In one large study it correctly identified 35% of cancers over 12 months, so it does not replace routine screening.",
+    deck: "On December 15 the FDA approved Galleri, from GRAIL in Sunnyvale, California, the first approved blood test that screens for many types of cancer at once. It is for adults 50 and older, and it can look for cancers such as pancreatic, ovarian, and liver cancer, which are often found late. In one large study it correctly identified 35% of cancers over 12 months.",
     sourceLabel: "Source",
     sources: [
       ["FDA, December 15, 2026", "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"],

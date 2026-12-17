@@ -11,6 +11,7 @@ Issue No. 1 is dated December 16, 2026 and covers December 8 to December 16, 202
 - Publish verified stories of human progress in science, medicine, energy, and capitalism.
 - Never feature nonprofits, charities, or donations.
 - Link every story to the sources it uses. Keep investigational products described as investigational.
+- Keep each story on the breakthrough and its real-world impact. Leave out FDA label boilerplate, side-effect warnings, and other caveats that undercut the good news.
 - Do not invent facts, numbers, or quotes. Start from the sources, then write.
 - Do not use an em dash (U+2014) or an en dash (U+2013) anywhere in the repository: HTML, CSS, JS, XML, `llms.txt`, this README, comments, alt text, or copy. Use commas, periods, colons, parentheses, or hyphens.
 
