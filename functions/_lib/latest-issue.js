@@ -12,7 +12,7 @@ const STORIES = [
   {
     kicker: "The lead",
     headline: "For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal",
-    deck: "On December 8 Neuralink said the FDA approved a study of independent at-home use for participants in its CONVOY trial, with no engineers in the room. The implant reads the motor cortex and turns those signals into commands that move all seven joints at once, without switching modes.",
+    deck: "On December 8 Neuralink said the FDA approved a study of independent at-home use of its brain implant and robotic arm for participants in its CONVOY trial, with no engineers in the room. The implant reads the motor cortex and turns those signals into commands that move all seven joints of the robotic arm at once, without switching modes.",
     sources: [
       ["Neuralink", "https://neuralink.com/updates/robotic-arm-embodiment/"],
       ["Inside BCI", "https://insidebci.com/news/2026-12-09-neuralink-robotic-arm-independent-home-use-fda-convoy/"],
@@ -24,7 +24,7 @@ const STORIES = [
   },
   {
     kicker: "Driverless taxis",
-    headline: "Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles",
+    headline: "Driverless taxis now run in 8 U.S. cities and passed 15 million estimated driverless miles",
     deck: "Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities: Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio, and Tampa. Tesla's Cybercab opened to public riders in Miami on December 10.",
     sources: [
       ["Tesla Safety", "https://www.tesla.com/robotaxi/safety"],
@@ -39,15 +39,6 @@ const STORIES = [
     sources: [
       ["FDA", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"],
       ["Eli Lilly", "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill"],
-    ],
-  },
-  {
-    kicker: "U.S. manufacturing",
-    headline: "Apple starts assembling Mac minis in Houston, a first for that Mac",
-    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. The new factory doubles the Houston site's footprint, and Apple's Houston operations will create thousands of jobs.",
-    sources: [
-      ["Apple", "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"],
-      ["CNBC", "https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html"],
     ],
   },
   {

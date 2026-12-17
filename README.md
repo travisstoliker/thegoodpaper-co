@@ -15,6 +15,7 @@ Check this list on every issue. `scripts/verify.py` enforces the items a script 
 - Do not invent facts, numbers, or quotes. Start from the sources, then write.
 - No FDA boilerplate, side-effect warnings, or defensive wet-blanket caveats. Do not write "The label warns...", "remain investigational", "does not replace routine screening", or anything in that family. Keep the story on the breakthrough and the real-world impact.
 - Every story must clearly explain why the breakthrough is great for real people (what changes in their lives, what results they got, and what they had before), not just define a condition or announce an approval.
+- Headlines lead with the human milestone or the real-world benefit. Never put a company or brand name in a headline. Name the company or brand in the body copy.
 - Story kickers are topics, such as "Cancer screening" or "Kidney stones". Never use a city or suburb name as a kicker.
 - Link every story to the sources it uses. Each source link is an ultra-short outlet name. Separate names with ` · `. No dates and no long descriptions in the link text. Example: `FDA · Eli Lilly`.
 - When a story has strong real footage of the breakthrough or event (such as the Neuralink robotic arm clip or Feel-Good America rescues), embed the video cleanly right in the story on the website (preferring responsive youtube-nocookie.com embeds when available) and include a direct watch link in the email.
