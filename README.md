@@ -6,14 +6,19 @@ This repository is the whole site. Cloudflare Pages serves it from the repositor
 
 Issue No. 1 is dated December 16, 2026 and covers December 8 to December 16, 2026. The front page is the latest issue. Each issue also has a permanent permalink under `/issues/`.
 
-## Editorial rules
+## Editorial and design rules
+
+Check this list on every issue. `scripts/verify.py` enforces the items a script can check.
 
 - Publish verified stories of human progress in science, medicine, energy, and capitalism.
 - Never feature nonprofits, charities, or donations.
-- Link every story to the sources it uses. Keep investigational products described as investigational.
-- Keep each story on the breakthrough and its real-world impact. Leave out FDA label boilerplate, side-effect warnings, and other caveats that undercut the good news.
 - Do not invent facts, numbers, or quotes. Start from the sources, then write.
-- Do not use an em dash (U+2014) or an en dash (U+2013) anywhere in the repository: HTML, CSS, JS, XML, `llms.txt`, this README, comments, alt text, or copy. Use commas, periods, colons, parentheses, or hyphens.
+- No FDA boilerplate, side-effect warnings, or defensive wet-blanket caveats. Do not write "The label warns...", "remain investigational", "does not replace routine screening", or anything in that family. Keep the story on the breakthrough and the real-world impact.
+- Story kickers are topics, such as "Cancer screening" or "Kidney stones". Never use a city or suburb name as a kicker.
+- Link every story to the sources it uses. Each source link is an ultra-short outlet name. Separate names with ` · `. No dates and no long descriptions in the link text. Example: `FDA · Eli Lilly`.
+- Story body copy is a clean regular roman serif, with line height about 1.6 to 1.65 and generous space between stories, including side padding on a phone. Only the masthead motto is italic.
+- Do not repeat masthead chrome, signup lines, or filler footer copy. The issue number appears once in the dateline. The nav is Latest, Archive, and RSS. Do not add a second sentence under the signup line, and do not add a footer note that the stories are linked above.
+- Do not use an em dash (U+2014) or an en dash (U+2013) anywhere in the repository: HTML, CSS, JS, XML, `llms.txt`, this README, comments, alt text, or copy. Use commas, periods, colons, parentheses, hyphens, or a middle dot.
 
 The voice of the paper is the motto on the front page: Traditional news asks what went worst. This paper asks what went best.
 
@@ -60,7 +65,7 @@ Run the checker before you commit:
 python3 scripts/verify.py
 ```
 
-The checker needs Python 3 and Pillow (`pip install pillow`). It fails if any file contains U+2014 or U+2013.
+The checker needs Python 3 and Pillow (`pip install pillow`). It fails if any file contains U+2014 or U+2013. It also fails on wet-blanket phrases in the published copy, on a source link longer than 35 characters or dated in the link text, and on story type that is still italic.
 
 ## Cloudflare Pages
 
@@ -84,7 +89,7 @@ Pushing to `main` publishes the site. Confirm `/`, `/archive/`, `/issues/2026-12
 
 The weekly issue is a free email. Readers subscribe on thegoodpaper.co and stay on thegoodpaper.co. Issue No. 1 is sent as soon as they sign up. The page does not name the company that delivers the mail.
 
-The signup form on the front page, the archive, and each issue page posts to `/api/subscribe` with `method="post"` and an email input (`type="email"`, `name="email"`, `required`). The button reads "Subscribe free". A note under the form says it is a free weekly issue, delivered by email.
+The signup form on the front page, the archive, and each issue page posts to `/api/subscribe` with `method="post"` and an email input (`type="email"`, `name="email"`, `required`). The button reads "Subscribe free". The line above the form says one email each week, with the paper, and that it is free. Do not add a second line that repeats the offer.
 
 `/js/subscribe.js` posts JSON to `/api/subscribe` when JavaScript is available, disables the button while the request is in flight, and writes the confirmation or the error inside the signup box. It also shows the confirmation when the URL contains `?subscribed=1`. Without JavaScript, the browser posts the form. The function answers that plain post with `303` to the same path plus `?subscribed=1#subscribe`.
 
@@ -124,7 +129,7 @@ Keep that tag on every new HTML page, including future issues and the archive.
 
 1. Pick the issue date (`YYYY-MM-DD`) and the days the issue covers.
 2. Verify each story against a primary source. Record the date and the URL. Drop any item you cannot source.
-3. Drop nonprofits, charities, and donations, even when the underlying news is real.
+3. Drop nonprofits, charities, and donations, even when the underlying news is real. Follow the editorial and design rules: topic kickers, short source names, roman story type, and no wet-blanket caveats.
 4. Write `/issues/YYYY-MM-DD/index.html` in the same broadsheet as Issue No. 1. Use root-absolute asset paths. Include the signup form (`action="/api/subscribe"`), `/js/subscribe.js`, the RSS link, the social meta tags, the canonical URL `https://thegoodpaper.co/issues/YYYY-MM-DD/`, and the analytics beacon.
 5. Copy that issue onto `/index.html`. Point the front page canonical URL and `og:url` at `https://thegoodpaper.co/`. Keep a visible link to the permanent issue.
 6. Add the issue to `/archive/index.html` with the date, the lead headline, and a link to `/issues/YYYY-MM-DD/`.

@@ -3,7 +3,8 @@
 
 Fails if the working tree contains an em dash (U+2014) or an en dash (U+2013),
 if the feed is not valid XML, if og-image.png is not 1200 by 630, if required
-markup is missing, or if an internal link does not resolve from the repo root.
+markup is missing, if an internal link does not resolve from the repo root,
+or if a published story breaks an editorial rule the script can check.
 """
 
 import os
@@ -180,7 +181,7 @@ def check_form(errors):
             'name="email"',
             "required",
             "Subscribe free",
-            "A free weekly issue, delivered by email.",
+            "One email each week, with the paper. It is free.",
             'src="/js/subscribe.js"',
             'id="signup-status"',
             'name="website"',
@@ -563,6 +564,147 @@ def check_links(errors):
         server.shutdown()
 
 
+WET_BLANKETS = (
+    "the label warns",
+    "remain investigational",
+    "does not replace routine screening",
+)
+SOURCE_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+SOURCE_BLOCK_RE = re.compile(r'<p class="source">(.*?)</p>', re.S | re.I)
+ANCHOR_RE = re.compile(r"<a\b[^>]*>(.*?)</a>", re.S | re.I)
+TAG_RE = re.compile(r"<[^>]+>")
+JS_SOURCE_RE = re.compile(r'\["([^"]+)",\s*"https?://')
+YEAR_RE = re.compile(r"\b20\d{2}\b")
+
+
+def published_copies():
+    paths = [
+        ROOT / "index.html",
+        ROOT / "archive" / "index.html",
+        ROOT / "feed.xml",
+        ROOT / "functions" / "_lib" / "latest-issue.js",
+        ROOT / "llms.txt",
+    ]
+    issues = ROOT / "issues"
+    if issues.is_dir():
+        paths.extend(sorted(issues.glob("*/index.html")))
+    return paths
+
+
+def copy_for_phrases(path, text):
+    if path.name == "llms.txt" and "## Editorial policy" in text:
+        return text.split("## Editorial policy", 1)[0]
+    return text
+
+
+def visible_text(fragment):
+    return " ".join(TAG_RE.sub(" ", fragment).split())
+
+
+def check_source_label(errors, where, label):
+    text = " ".join(label.split())
+    if len(text) > 35:
+        fail(errors, f"{where}: source link is {len(text)} characters (max 35): {text}")
+    if YEAR_RE.search(text) or any(month in text for month in SOURCE_MONTHS):
+        fail(errors, f"{where}: source link includes a date: {text}")
+    if "," in text:
+        fail(errors, f"{where}: source link is more than an outlet name: {text}")
+
+
+def check_house_style(errors):
+    for path in published_copies():
+        if not path.is_file():
+            fail(errors, f"missing {rel(path)}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        lowered = copy_for_phrases(path, text).lower()
+        for phrase in WET_BLANKETS:
+            if phrase in lowered:
+                fail(errors, f"{rel(path)}: wet-blanket phrase: {phrase}")
+        if path.suffix == ".html":
+            for block in SOURCE_BLOCK_RE.findall(text):
+                shown = visible_text(block)
+                if shown.lower().startswith("source"):
+                    fail(errors, f"{rel(path)}: source line still starts with a Sources label")
+                for label in ANCHOR_RE.findall(block):
+                    check_source_label(errors, rel(path), visible_text(label))
+        if path.name == "feed.xml":
+            if "Sources:" in text or "Source:" in text:
+                fail(errors, "feed.xml: source line still uses a Sources label")
+            for label in ANCHOR_RE.findall(text):
+                shown = visible_text(label)
+                if shown.lower().startswith("http"):
+                    continue
+                check_source_label(errors, "feed.xml", shown)
+        if path.name == "latest-issue.js":
+            if "sourceLabel" in text or "Sources:" in text or "Source:" in text:
+                fail(errors, "functions/_lib/latest-issue.js: source line still uses a Sources label")
+            for label in JS_SOURCE_RE.findall(text):
+                check_source_label(errors, "functions/_lib/latest-issue.js", label)
+
+    for path in ROOT.rglob("*.html"):
+        if any(part in SKIP_DIRS for part in path.parts):
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "<p class=\"ear\">Issue No. 1</p>" in text:
+            fail(errors, f"{rel(path)}: masthead repeats Issue No. 1 in an ear")
+        if "Stories on this page are linked to the sources above." in text:
+            fail(errors, f"{rel(path)}: filler footer note is back")
+        if "A free weekly issue, delivered by email." in text:
+            fail(errors, f"{rel(path)}: signup line is repeated under the form")
+        if path in STORY_PAGES:
+            folio = re.search(r'<nav class="folio".*?</nav>', text, re.S)
+            if folio is None:
+                fail(errors, f"{rel(path)}: missing the paper nav")
+            elif ">Issue No. 1<" in folio.group(0):
+                fail(errors, f"{rel(path)}: nav repeats Issue No. 1")
+            else:
+                nav = folio.group(0)
+                for bit in (">Latest<", ">Archive<", ">RSS<"):
+                    if bit not in nav:
+                        fail(errors, f"{rel(path)}: nav missing {bit}")
+
+    css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+    motto = re.search(r"\.motto\s*\{([^}]*)\}", css, re.S)
+    if motto is None or "font-style: italic" not in motto.group(1):
+        fail(errors, "css/styles.css: masthead motto is not italic")
+    deck = re.search(r"(?<![\w.-])\.deck\s*\{([^}]*)\}", css, re.S)
+    if deck is None or "font-style: normal" not in deck.group(1):
+        fail(errors, "css/styles.css: story decks are not roman")
+    story_deck = re.search(
+        r"\.lead \.deck,\s*\.brief \.deck\s*\{([^}]*)\}",
+        css,
+        re.S,
+    )
+    if story_deck is None:
+        fail(errors, "css/styles.css: missing the lead and brief deck rule")
+    else:
+        block = story_deck.group(1)
+        if "font-style: normal" not in block:
+            fail(errors, "css/styles.css: lead and brief decks are not roman")
+        height = re.search(r"line-height:\s*([0-9.]+)", block)
+        if height is None or not 1.6 <= float(height.group(1)) <= 1.65:
+            fail(errors, "css/styles.css: story line-height must be 1.6 to 1.65")
+    base_css = css.split("@media", 1)[0]
+    brief = re.search(r"\.brief\s*\{[^}]*padding:\s*([0-9.]+)rem", base_css, re.S)
+    if brief is None or float(brief.group(1)) < 1.15:
+        fail(errors, "css/styles.css: stories need more vertical space")
+    if "@media (max-width: 700px)" not in css:
+        fail(errors, "css/styles.css: missing the phone layout")
+    else:
+        mobile = css.split("@media (max-width: 700px)", 1)[1].split("@media", 1)[0]
+        pad = re.search(
+            r"\.sheet\s*\{[^}]*padding:\s*[0-9.]+rem\s+([0-9.]+)rem",
+            mobile,
+            re.S,
+        )
+        if pad is None or float(pad.group(1)) < 1.25:
+            fail(errors, "css/styles.css: phone pages need more side padding")
+
+
 def main():
     errors = []
     check_required_files(errors)
@@ -572,6 +714,7 @@ def main():
     check_subscribe(errors)
     check_motto(errors)
     check_stories(errors)
+    check_house_style(errors)
     check_feed(errors)
     check_image(errors)
     check_llms(errors)
@@ -587,6 +730,7 @@ def main():
     print("og-image.png is a 1200x630 PNG.")
     print("Internal links resolve from the repository root.")
     print("Signup posts to /api/subscribe.")
+    print("Editorial checks passed: no wet-blanket phrases, short source names, roman story type.")
     return 0
 
 

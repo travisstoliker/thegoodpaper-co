@@ -12,83 +12,72 @@ const STORIES = [
   {
     kicker: "The lead",
     headline: "For the first time in nine years, a paralyzed man fed himself at Thanksgiving with his thoughts, and his mom sat down beside him to eat her own meal",
-    deck: "On December 8 Neuralink said the FDA approved a study of independent at-home use for participants in its CONVOY trial, with no engineers in the room. The N1 implant and the robotic arm remain investigational. The implant reads the motor cortex and turns those signals into commands that move all seven joints at once, without switching modes.",
-    sourceLabel: "Sources",
+    deck: "On December 8 Neuralink said the FDA approved a study of independent at-home use for participants in its CONVOY trial, with no engineers in the room. The implant reads the motor cortex and turns those signals into commands that move all seven joints at once, without switching modes.",
     sources: [
-      ["Neuralink, December 8, 2026", "https://neuralink.com/updates/robotic-arm-embodiment/"],
-      ["Inside BCI, December 9, 2026", "https://insidebci.com/news/2026-12-09-neuralink-robotic-arm-independent-home-use-fda-convoy/"],
+      ["Neuralink", "https://neuralink.com/updates/robotic-arm-embodiment/"],
+      ["Inside BCI", "https://insidebci.com/news/2026-12-09-neuralink-robotic-arm-independent-home-use-fda-convoy/"],
     ],
   },
   {
     kicker: "Driverless taxis",
     headline: "Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles",
     deck: "Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities: Austin, Dallas, Fort Worth, Houston, Miami, Orlando, San Antonio, and Tampa. Tesla's Cybercab opened to public riders in Miami on December 10.",
-    sourceLabel: "Sources",
     sources: [
-      ["Tesla North, December 16, 2026", "https://teslanorth.com/2026/12/16/tesla-robotaxi-counter-15-million-estimated-miles/"],
-      ["Tesla Robotaxi safety report", "https://www.tesla.com/robotaxi/safety"],
-      ["CBS Miami, December 10, 2026", "https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/"],
-      ["Miami New Times, December 11, 2026", "https://www.miaminewtimes.com/news/tesla-launches-cybercabs-in-miami-with-5-rides-40603573/"],
+      ["Tesla Safety", "https://www.tesla.com/robotaxi/safety"],
+      ["Tesla North", "https://teslanorth.com/2026/12/16/tesla-robotaxi-counter-15-million-estimated-miles/"],
+      ["CBS Miami", "https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/"],
     ],
   },
   {
     kicker: "Type 2 diabetes",
     headline: "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
     deck: "Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale.",
-    sourceLabel: "Sources",
     sources: [
-      ["FDA, December 11, 2026", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"],
-      ["Eli Lilly, December 11, 2026", "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill"],
-      ["Lilly, on availability", "https://www.lilly.com/hcp/medical-information/answers/is-foundayo-orforglipron-approved-and-is-it-available-309937"],
+      ["FDA", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"],
+      ["Eli Lilly", "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill"],
     ],
   },
   {
-    kicker: "Houston",
+    kicker: "U.S. manufacturing",
     headline: "Apple starts assembling Mac minis in Houston, a first for that Mac",
-    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. Apple has assembled the Mac Pro in Austin since 2013.",
-    sourceLabel: "Sources",
+    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States.",
     sources: [
-      ["Apple, December 15, 2026", "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"],
-      ["CNBC, December 15, 2026", "https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html"],
-      ["Apple, on Mac Pro in Austin since 2013", "https://www.apple.com/newsroom/2019/09/apples-new-mac-pro-to-be-made-in-texas/"],
+      ["Apple", "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"],
+      ["CNBC", "https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html"],
     ],
   },
   {
     kicker: "Multiple myeloma",
     headline: "A myeloma drug that kept cancer from worsening far longer can now be used earlier",
     deck: "On December 10 Tecvayli was approved for more adults with relapsed or refractory multiple myeloma. It can now be used after as few as 1 earlier treatment, instead of at least 4. In the trial, at 18 months an estimated 69.8% of patients on Tecvayli had not seen their cancer worsen, versus 26.9% on the comparison treatments.",
-    sourceLabel: "Sources",
     sources: [
-      ["FDA, December 10, 2026", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"],
-      ["OncLive, December 10, 2026", "https://www.onclive.com/view/fda-approves-teclistamab-for-early-r-r-myeloma"],
+      ["FDA", "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"],
+      ["OncLive", "https://www.onclive.com/view/fda-approves-teclistamab-for-early-r-r-myeloma"],
     ],
   },
   {
-    kicker: "Sunnyvale",
+    kicker: "Cancer screening",
     headline: "One blood draw can now screen adults 50 and older for dozens of cancers, including many with no routine screening test",
-    deck: "On December 15 the FDA approved Galleri, from GRAIL in Sunnyvale, California, the first approved blood test that screens for many types of cancer at once. It is for adults 50 and older, and it can look for cancers such as pancreatic, ovarian, and liver cancer, which are often found late. In one large study it correctly identified 35% of cancers over 12 months.",
-    sourceLabel: "Source",
+    deck: "On December 15 the FDA approved Galleri, from GRAIL in Sunnyvale, California, the first approved blood test that screens for many types of cancer at once. It is for adults 50 and older, and it can look for cancers such as pancreatic, ovarian, and liver cancer, which currently have no routine screening test.",
     sources: [
-      ["FDA, December 15, 2026", "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"],
+      ["FDA", "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"],
     ],
   },
   {
-    kicker: "San Mateo",
+    kicker: "Kidney stones",
     headline: "Kidney stones can now be broken up without cuts or anesthesia, while the patient stays awake",
     deck: "On December 16 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health. It breaks up kidney stones from outside the body, with no incision and no sedation or general anesthesia, while the patient stays fully awake. The company says kidney stones affect about 1 in 10 Americans.",
-    sourceLabel: "Source",
     sources: [
-      ["SonoMotion, December 16, 2026", "https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html"],
+      ["SonoMotion", "https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html"],
     ],
   },
   {
     kicker: "Sjogren's disease",
     headline: "For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself",
-    deck: "On December 15 Novartis's Khondaya became the first targeted treatment for adults with severe Sjogren's disease, an autoimmune disease that causes severe dry mouth and dry eyes.",
-    sourceLabel: "Sources",
+    deck: "On December 15 Novartis's Khondaya became the first targeted treatment for adults with severe Sjogren's disease, a chronic systemic autoimmune disease that causes debilitating dryness, fatigue, and organ inflammation.",
     sources: [
-      ["FDA, December 15, 2026", "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition"],
-      ["Novartis, December 15, 2026", "https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease"],
+      ["FDA", "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition"],
+      ["Novartis", "https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease"],
     ],
   },
 ];
@@ -114,15 +103,15 @@ function renderHtml(unsubscribe) {
   const stories = STORIES.map((story, index) => {
     const links = story.sources.map(([label, href]) => {
       return `<a href="${escapeHtml(href)}" style="color:#1c140c;">${escapeHtml(label)}</a>`;
-    }).join(". ");
+    }).join(" · ");
     const rule = index === 1
-      ? `<p style="margin:22px 0 8px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;text-align:center;color:#1c140c;">Also this week</p>`
+      ? `<p style="margin:28px 0 10px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;text-align:center;color:#1c140c;">Also this week</p>`
       : "";
     return `${rule}
-      <p style="margin:18px 0 4px;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8b1e1e;">${escapeHtml(story.kicker)}</p>
+      <p style="margin:26px 0 6px;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8b1e1e;">${escapeHtml(story.kicker)}</p>
       <h2 style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;font-weight:normal;color:#1c140c;">${escapeHtml(story.headline)}</h2>
-      <p style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.5;color:#1c140c;">${escapeHtml(story.deck)}</p>
-      <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.45;color:#3f342b;">${escapeHtml(story.sourceLabel)}: ${links}.</p>`;
+      <p style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;color:#1c140c;">${escapeHtml(story.deck)}</p>
+      <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.5;color:#3f342b;">${links}</p>`;
   }).join("");
 
   return `<!DOCTYPE html>
@@ -185,10 +174,8 @@ function renderText(unsubscribe) {
     lines.push("");
     lines.push(story.deck);
     lines.push("");
-    lines.push(story.sourceLabel + ":");
     story.sources.forEach(([label, href]) => {
-      lines.push(label);
-      lines.push(href);
+      lines.push(label + " · " + href);
     });
     lines.push("");
   });

@@ -71,7 +71,7 @@ a:hover {
   max-width: var(--sheet);
   margin: 1.25rem auto 2rem;
   background: var(--paper);
-  padding: 1.15rem 1.45rem 1.8rem;
+  padding: 1.6rem 1.85rem 2.5rem;
   box-shadow: 0 0 0 1px var(--ink);
 }
 
@@ -178,7 +178,8 @@ a:hover {
 }
 
 .lead {
-  margin-top: 0.15rem;
+  margin-top: 1.15rem;
+  margin-bottom: 0.35rem;
 }
 
 .kicker {
@@ -205,16 +206,18 @@ a:hover {
 }
 
 .deck {
-  margin: 0 0 0.7rem;
-  font-style: italic;
+  margin: 0 0 0.95rem;
+  font-style: normal;
   font-size: 1.08rem;
-  line-height: 1.4;
+  line-height: 1.65;
 }
 
 .lead .deck,
 .brief .deck {
   text-align: left;
   hyphens: manual;
+  font-style: normal;
+  line-height: 1.65;
 }
 
 .lead-copy {
@@ -241,9 +244,9 @@ a:hover {
 }
 
 .source {
-  margin: 0.35rem 0 0;
+  margin: 0.15rem 0 0;
   font-size: 0.82rem;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--muted);
   text-align: left;
 }
@@ -252,7 +255,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin: 1.15rem 0 0.7rem;
+  margin: 2.15rem 0 1.25rem;
   font-family: var(--display);
   font-size: 0.95rem;
   font-weight: 700;
@@ -271,11 +274,11 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 0;
-  row-gap: 0.4rem;
+  row-gap: 0.85rem;
 }
 
 .brief {
-  padding: 0 1.1rem 0.4rem;
+  padding: 1.4rem 1.35rem 1.55rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -311,7 +314,7 @@ a:hover {
 }
 
 .brief h3 {
-  margin: 0.55rem 0 0.4rem;
+  margin: 0.45rem 0 0.65rem;
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.28rem;
@@ -325,7 +328,7 @@ a:hover {
 .issue-entry {
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  padding: 0.85rem 0 1.05rem;
+  padding: 1.35rem 0 1.55rem;
 }
 
 .issue-entry h3 {
@@ -385,7 +388,7 @@ a:hover {
 }
 
 .mail {
-  margin-top: 0.4rem;
+  margin-top: 2.15rem;
   border: 3px solid var(--ink);
   outline: 1px solid var(--ink);
   outline-offset: 4px;
@@ -459,22 +462,15 @@ a:hover {
   background: #3a2c22;
 }
 
-.signup-note {
-  max-width: 40rem;
-  margin: 0.75rem auto 0;
-  text-align: center;
-  font-size: 0.95rem;
-}
-
 .signup-status {
   max-width: 36rem;
   margin: 0.8rem auto 0;
   padding-top: 0.7rem;
   border-top: 1px solid var(--ink);
   text-align: center;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.02rem;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .signup-status.is-error {
@@ -562,7 +558,7 @@ a:hover {
 
   .sheet {
     margin: 0;
-    padding: 0.85rem 0.9rem 1.4rem;
+    padding: 1.35rem 1.4rem 2.15rem;
     box-shadow: none;
   }
 
@@ -582,6 +578,10 @@ a:hover {
     letter-spacing: 0.04em;
   }
 
+  .lead {
+    margin-top: 1.35rem;
+  }
+
   .lead-copy {
     column-count: 1;
   }
@@ -592,20 +592,24 @@ a:hover {
     hyphens: manual;
   }
 
+  .section-head {
+    margin: 2.35rem 0 1.35rem;
+  }
+
   .briefs {
     grid-template-columns: 1fr;
-    row-gap: 0.35rem;
+    row-gap: 1.15rem;
   }
 
   .brief,
   .brief:nth-child(odd),
   .brief:nth-child(even) {
     border-right: 0;
-    padding-left: 0;
-    padding-right: 0;
+    padding: 1.55rem 0 1.7rem;
   }
 
   .mail {
+    margin-top: 2.35rem;
     outline-offset: 3px;
   }
 
