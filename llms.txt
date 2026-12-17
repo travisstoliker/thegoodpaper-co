@@ -24,6 +24,8 @@ Primary sources:
 - https://neuralink.com/updates/robotic-arm-embodiment/
 - https://insidebci.com/news/2026-12-09-neuralink-robotic-arm-independent-home-use-fda-convoy/
 
+Video: Neuralnauts: Billy controls a robotic arm with Neuralink. https://www.youtube.com/watch?v=8cfnbMmMzY4
+
 Also this week:
 
 1. Tesla's Robotaxi fleet passed 15 million estimated driverless miles, with zero injuries it caused across its first 3.1 million measured miles. Tesla's live fleet counter crossed 15 million estimated driverless miles on December 16, 2026. Across its first 3.1 million measured miles (3,112,541) driven with no safety monitor aboard, from January 22 to October 18, 2026, the safety report counts 0 people injured by a Robotaxi. Driverless taxis run in 8 U.S. cities, including Miami.
@@ -31,11 +33,11 @@ Also this week:
    - https://teslanorth.com/2026/12/16/tesla-robotaxi-counter-15-million-estimated-miles/
    - https://www.cbsnews.com/miami/news/tesla-cybercab-launch-miami-third-city-robotaxi-riders-county-officials-waymo/
 
-2. A once-a-day pill already used for obesity is now approved for type 2 diabetes. Foundayo, Lilly's once-daily pill, was approved for adults with type 2 diabetes on December 11, 2026, and Lilly said it is on sale.
+2. A once-a-day pill already used for obesity is now approved for type 2 diabetes. Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale. In all five trials, adults taking the once-daily pill had a meaningful drop in average blood sugar.
    - https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus
    - https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill
 
-3. Apple starts assembling Mac minis in Houston, a first for that Mac. On December 15, 2026 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States.
+3. Apple starts assembling Mac minis in Houston, a first for that Mac. On December 15, 2026 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. The new factory doubles the Houston site's footprint, and Apple's Houston operations will create thousands of jobs.
    - https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/
    - https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html
 
@@ -49,7 +51,7 @@ Also this week:
 6. Kidney stones can now be broken up without cuts or anesthesia, while the patient stays awake. On December 16, 2026 SonoMotion, a private company in San Mateo, California, said the first commercial patients in the U.S. were treated with Break Wave at UCI Health.
    - https://www.prnewswire.com/news-releases/first-commercial-patients-treated-with-sonomotions-anesthesia-free-kidney-stone-technology-at-uci-health-302968538.html
 
-7. For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself. On December 15, 2026 Novartis's Khondaya became the first targeted treatment for adults with severe Sjogren's disease, a chronic systemic autoimmune disease that causes debilitating dryness, fatigue, and organ inflammation.
+7. For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself. Until now, people with severe Sjogren's disease had no approved medicine targeting the disease itself, only ways to manage symptoms. Novartis's Khondaya, approved December 15 as a shot under the skin once every 4 weeks, lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across their joints, lungs, kidneys, and nervous system.
    - https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition
    - https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease
 
@@ -61,9 +63,13 @@ Never feature nonprofits, charities, or donations.
 
 No FDA boilerplate, side-effect warnings, or defensive wet-blanket caveats. Do not write "The label warns...", "remain investigational", "does not replace routine screening", or anything in that family. Keep each story on the breakthrough and the real-world impact.
 
+Every story must clearly explain why the breakthrough is great for real people (what changes in their lives, what results they got, and what they had before), not just define a condition or announce an approval.
+
 Story kickers are topics, such as "Cancer screening" or "Kidney stones". Never use a city or suburb name as a kicker.
 
 Link each story to the sources it uses. Each source link is an ultra-short outlet name, separated by a middle dot (` · `). No dates and no long descriptions in the link text.
+
+When a story has strong real footage of the breakthrough or event (such as the Neuralink robotic arm clip or Feel-Good America rescues), embed the video cleanly right in the story on the website (preferring responsive youtube-nocookie.com embeds when available) and include a direct watch link in the email.
 
 Story body copy is a clean regular roman serif, with line height about 1.6 to 1.65 and generous space between stories, including side padding on a phone. Only the masthead motto is italic.
 

@@ -79,7 +79,7 @@ META_BITS = [
     'name="twitter:title"',
     'name="twitter:description"',
     'name="twitter:image"',
-    'href="/css/styles.css"',
+    'href="/css/styles.css?v=20261216b"',
     'href="/favicon.svg"',
     'data-cf-beacon=\'{"token": "d9203c93f426418db28813c26ec8bc3a"}\'',
     "https://thegoodpaper.co/og-image.png",

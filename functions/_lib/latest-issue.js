@@ -17,6 +17,10 @@ const STORIES = [
       ["Neuralink", "https://neuralink.com/updates/robotic-arm-embodiment/"],
       ["Inside BCI", "https://insidebci.com/news/2026-12-09-neuralink-robotic-arm-independent-home-use-fda-convoy/"],
     ],
+    video: {
+      label: "Watch the video",
+      href: "https://www.youtube.com/watch?v=8cfnbMmMzY4",
+    },
   },
   {
     kicker: "Driverless taxis",
@@ -31,7 +35,7 @@ const STORIES = [
   {
     kicker: "Type 2 diabetes",
     headline: "A once-a-day pill already used for obesity is now approved for type 2 diabetes",
-    deck: "Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale.",
+    deck: "Foundayo, Lilly's once-daily pill, was already approved in April 2026 to help adults with obesity lose weight. On December 11 it was approved for adults with type 2 diabetes, and Lilly said it is on sale. In all five trials, adults taking the once-daily pill had a meaningful drop in average blood sugar.",
     sources: [
       ["FDA", "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus"],
       ["Eli Lilly", "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill"],
@@ -40,7 +44,7 @@ const STORIES = [
   {
     kicker: "U.S. manufacturing",
     headline: "Apple starts assembling Mac minis in Houston, a first for that Mac",
-    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States.",
+    deck: "On December 15 Apple started shipping Mac minis assembled in Houston. This is the first time Apple has assembled the Mac mini in the United States. The new factory doubles the Houston site's footprint, and Apple's Houston operations will create thousands of jobs.",
     sources: [
       ["Apple", "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"],
       ["CNBC", "https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html"],
@@ -74,7 +78,7 @@ const STORIES = [
   {
     kicker: "Sjogren's disease",
     headline: "For the first time, people with severe Sjogren's disease have a treatment aimed at the disease itself",
-    deck: "On December 15 Novartis's Khondaya became the first targeted treatment for adults with severe Sjogren's disease, a chronic systemic autoimmune disease that causes debilitating dryness, fatigue, and organ inflammation.",
+    deck: "Until now, people with severe Sjogren's disease had no approved medicine targeting the disease itself, only ways to manage symptoms. Novartis's Khondaya, approved December 15 as a shot under the skin once every 4 weeks, lowers the immune cells that attack the body's own tissues, and in two large trials patients saw meaningful drops in disease activity across their joints, lungs, kidneys, and nervous system.",
     sources: [
       ["FDA", "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-severe-sjogrens-disease-chronic-autoimmune-condition"],
       ["Novartis", "https://www.novartis.com/news/media-releases/novartis-receives-fda-approval-khondaya-ianalumab-first-targeted-treatment-sjogrens-disease"],
@@ -104,6 +108,9 @@ function renderHtml(unsubscribe) {
     const links = story.sources.map(([label, href]) => {
       return `<a href="${escapeHtml(href)}" style="color:#1c140c;">${escapeHtml(label)}</a>`;
     }).join(" · ");
+    const video = story.video
+      ? `<p style="margin:10px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;color:#1c140c;"><a href="${escapeHtml(story.video.href)}" style="color:#1c140c;">${escapeHtml(story.video.label)}</a></p>`
+      : "";
     const rule = index === 1
       ? `<p style="margin:28px 0 10px;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;text-align:center;color:#1c140c;">Also this week</p>`
       : "";
@@ -111,6 +118,7 @@ function renderHtml(unsubscribe) {
       <p style="margin:26px 0 6px;font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8b1e1e;">${escapeHtml(story.kicker)}</p>
       <h2 style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.25;font-weight:normal;color:#1c140c;">${escapeHtml(story.headline)}</h2>
       <p style="margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.65;color:#1c140c;">${escapeHtml(story.deck)}</p>
+      ${video}
       <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.5;color:#3f342b;">${links}</p>`;
   }).join("");
 
@@ -174,6 +182,10 @@ function renderText(unsubscribe) {
     lines.push("");
     lines.push(story.deck);
     lines.push("");
+    if (story.video) {
+      lines.push(story.video.label + ": " + story.video.href);
+      lines.push("");
+    }
     story.sources.forEach(([label, href]) => {
       lines.push(label + " · " + href);
     });

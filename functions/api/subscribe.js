@@ -333,7 +333,7 @@ function ratePage() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Please wait | The Good Paper</title>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=20261216b">
 </head>
 <body>
   <article class="sheet">
