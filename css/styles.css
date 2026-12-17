@@ -251,6 +251,28 @@ a:hover {
   text-align: left;
 }
 
+/* Filmed stories. 16:9, hairline rule, no drop shadow.
+   A clean measure on the desktop sheet, full width on a phone. */
+.story-video {
+  position: relative;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0.65rem auto 1.25rem;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.story-video iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .section-head {
   display: flex;
   align-items: center;
@@ -580,6 +602,11 @@ a:hover {
 
   .lead {
     margin-top: 1.35rem;
+  }
+
+  .story-video {
+    max-width: none;
+    margin: 0.85rem 0 1.2rem;
   }
 
   .lead-copy {

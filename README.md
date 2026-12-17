@@ -14,8 +14,10 @@ Check this list on every issue. `scripts/verify.py` enforces the items a script 
 - Never feature nonprofits, charities, or donations.
 - Do not invent facts, numbers, or quotes. Start from the sources, then write.
 - No FDA boilerplate, side-effect warnings, or defensive wet-blanket caveats. Do not write "The label warns...", "remain investigational", "does not replace routine screening", or anything in that family. Keep the story on the breakthrough and the real-world impact.
+- Every story must clearly explain why the breakthrough is great for real people (what changes in their lives, what results they got, and what they had before), not just define a condition or announce an approval.
 - Story kickers are topics, such as "Cancer screening" or "Kidney stones". Never use a city or suburb name as a kicker.
 - Link every story to the sources it uses. Each source link is an ultra-short outlet name. Separate names with ` · `. No dates and no long descriptions in the link text. Example: `FDA · Eli Lilly`.
+- When a story has strong real footage of the breakthrough or event (such as the Neuralink robotic arm clip or Feel-Good America rescues), embed the video cleanly right in the story on the website (preferring responsive youtube-nocookie.com embeds when available) and include a direct watch link in the email.
 - Story body copy is a clean regular roman serif, with line height about 1.6 to 1.65 and generous space between stories, including side padding on a phone. Only the masthead motto is italic.
 - Do not repeat masthead chrome, signup lines, or filler footer copy. The issue number appears once in the dateline. The nav is Latest, Archive, and RSS. Do not add a second sentence under the signup line, and do not add a footer note that the stories are linked above.
 - Do not use an em dash (U+2014) or an en dash (U+2013) anywhere in the repository: HTML, CSS, JS, XML, `llms.txt`, this README, comments, alt text, or copy. Use commas, periods, colons, parentheses, hyphens, or a middle dot.
@@ -45,7 +47,7 @@ scripts/verify.py              Dash, markup, feed, image, and link checks
 scripts/make_og_image.py       Regenerates og-image.png
 ```
 
-Pages link CSS, the icon, and the social image with root-absolute paths (`/css/styles.css`, `/favicon.svg`, `/og-image.png`) so a nested issue still loads them when the site is served from the repository root.
+Pages link CSS, the icon, and the social image with root-absolute paths (`/css/styles.css?v=20261216b`, `/favicon.svg`, `/og-image.png`) so a nested issue still loads them when the site is served from the repository root. Cloudflare Pages caches `/css/styles.css` for 4 hours, so the stylesheet link carries a version query. Bump that query when the CSS changes.
 
 ## Local preview
 
@@ -129,7 +131,7 @@ Keep that tag on every new HTML page, including future issues and the archive.
 
 1. Pick the issue date (`YYYY-MM-DD`) and the days the issue covers.
 2. Verify each story against a primary source. Record the date and the URL. Drop any item you cannot source.
-3. Drop nonprofits, charities, and donations, even when the underlying news is real. Follow the editorial and design rules: topic kickers, short source names, roman story type, and no wet-blanket caveats.
+3. Drop nonprofits, charities, and donations, even when the underlying news is real. Follow the editorial and design rules: topic kickers, short source names, roman story type, real footage embedded in the story with a watch link in the email, and no wet-blanket caveats. Every story must clearly explain why the breakthrough is great for real people (what changes in their lives, what results they got, and what they had before), not just define a condition or announce an approval.
 4. Write `/issues/YYYY-MM-DD/index.html` in the same broadsheet as Issue No. 1. Use root-absolute asset paths. Include the signup form (`action="/api/subscribe"`), `/js/subscribe.js`, the RSS link, the social meta tags, the canonical URL `https://thegoodpaper.co/issues/YYYY-MM-DD/`, and the analytics beacon.
 5. Copy that issue onto `/index.html`. Point the front page canonical URL and `og:url` at `https://thegoodpaper.co/`. Keep a visible link to the permanent issue.
 6. Add the issue to `/archive/index.html` with the date, the lead headline, and a link to `/issues/YYYY-MM-DD/`.
